@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   WEBBY DESIGN SYSTEM — "Premium Dark + Aurora Gradient"
+   Tailwind v4 token layer. Tokens here generate utilities
+   (e.g. --color-primary → bg-primary / text-primary).
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-bg: #060710;
+  --color-bg-elevated: #0b0d18;
+  --color-bg-card: #0c0e1b;
+  --color-bg-hover: #111426;
+
+  /* Aurora gradient stops (the signature) */
+  --color-aurora-1: #22d3ee; /* cyan   */
+  --color-aurora-2: #4f7cff; /* blue   */
+  --color-aurora-3: #a855f7; /* violet */
+  --color-aurora-4: #f472b6; /* pink   */
+
+  /* Accents */
+  --color-primary: #22d3ee;
+  --color-primary-strong: #06b6d4;
+  --color-secondary: #a855f7;
+
+  /* Text */
+  --color-fg: #f4f6ff;
+  --color-fg-muted: #9aa3bd;
+  --color-fg-faint: #5b6377;
+
+  /* Lines */
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Status */
+  --color-success: #34d399;
+  --color-error: #f87171;
+
+  /* Typography (wired to next/font CSS variables in layout.tsx) */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Easing + radii */
+  --radius-xl: 1.25rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Plain CSS custom props for gradients / glass (not utility tokens) */
+:root {
+  --aurora: linear-gradient(
+    120deg,
+    var(--color-aurora-1) 0%,
+    var(--color-aurora-2) 35%,
+    var(--color-aurora-3) 68%,
+    var(--color-aurora-4) 100%
+  );
+  --glass-bg: rgba(16, 19, 34, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glow-cyan: 0 0 24px rgba(34, 211, 238, 0.35);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-aurora-2), var(--color-aurora-3));
+  border-radius: 9999px;
+  border: 2px solid var(--color-bg);
+}
+
+/* When Lenis is active it controls scroll; disable native smooth */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@layer utilities {
+  /* Aurora gradient text */
+  .text-aurora {
+    background: var(--aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Animated aurora text */
+  .text-aurora-animated {
+    background: linear-gradient(
+      120deg,
+      var(--color-aurora-1),
+      var(--color-aurora-2),
+      var(--color-aurora-3),
+      var(--color-aurora-4),
+      var(--color-aurora-1)
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: aurora-shift 8s ease infinite;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-strong {
+    background: rgba(10, 12, 24, 0.72);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Subtle dotted grid background */
+  .bg-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 0
+    );
+    background-size: 36px 36px;
+  }
+
+  /* Conic / aurora blob glow */
+  .glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .aurora-ring {
+    background: var(--aurora);
+    filter: blur(64px);
+    opacity: 0.5;
+  }
+
+  /* Hide content visually but keep for screen readers */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ───────────────────────── Keyframes ───────────────────────── */
+@keyframes aurora-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+
+.animate-float-slow { animation: float-slow 6s var(--ease-out-expo) infinite; }
+.animate-marquee { animation: marquee 32s linear infinite; }
+.animate-pulse-glow { animation: pulse-glow 5s ease-in-out infinite; }
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ───────────────────────── Custom cursor ───────────────────────── */
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1.5px solid rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+}
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #04121a;
+}
+
+/* ───────────────────────── Film grain ───────────────────────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-move 0.7s steps(4) infinite;
+}
+@keyframes grain-move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(2%, 3%); }
+}
+
+/* ───────────────────────── Hover effects ───────────────────────── */
+@layer utilities {
+  /* Animated aurora border that reveals on hover */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--aurora);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .gradient-border:hover::before {
+    opacity: 0.7;
+  }
+
+  /* Cursor-follow spotlight (set --mx / --my from JS) */
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      460px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(34, 211, 238, 0.13),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 32px rgba(34, 211, 238, 0.35);
+  }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform-origin: 0%;
+    background: var(--aurora);
+    z-index: 70;
+  }
+}
