@@ -28,18 +28,24 @@ export function Hero() {
     >
       <AuroraBackdrop />
 
-      {/* Full-bleed 3D field */}
+      {/* Full-bleed 3D field (desktop ≥768px) */}
       {enable3D && (
         <div className="pointer-events-none absolute inset-0 z-0">
           <HeroScene />
         </div>
       )}
 
+      {/* Mobile-only CSS starfield + blob (< 768px) */}
+      {!enable3D && (
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+          <div className="mobile-stars-layer" />
+          <div className="mobile-blob" />
+        </div>
+      )}
+
       {/* Readability vignette — darker toward the lower text + edges */}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_70%_60%_at_50%_38%,transparent_0%,rgba(6,7,16,0.35)_55%,rgba(6,7,16,0.92)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-1/2 bg-gradient-to-t from-bg via-bg/70 to-transparent" />
-      {/* Extra contrast on phones, where the 3D orb is off and only the aurora shows */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-bg/35 sm:hidden" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
         <motion.div

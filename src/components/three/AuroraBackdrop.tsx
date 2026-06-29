@@ -13,7 +13,7 @@ export function AuroraBackdrop({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden opacity-50 sm:opacity-100",
+        "pointer-events-none absolute inset-0 overflow-hidden opacity-80 sm:opacity-100",
         className,
       )}
     >

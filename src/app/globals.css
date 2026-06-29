@@ -223,6 +223,125 @@ html.lenis body {
 .animate-marquee { animation: marquee 32s linear infinite; }
 .animate-pulse-glow { animation: pulse-glow 5s ease-in-out infinite; }
 
+/* ───────────────────────── Mobile hero (CSS 3D stand-in) ──── */
+@keyframes blob-morph {
+  0%, 100% {
+    border-radius: 52% 48% 46% 54% / 48% 54% 46% 52%;
+    transform: translate(-50%, -55%) scale(1) rotate(0deg);
+  }
+  33% {
+    border-radius: 46% 54% 52% 48% / 54% 46% 52% 48%;
+    transform: translate(-50%, -55%) scale(1.06) rotate(4deg);
+  }
+  66% {
+    border-radius: 54% 46% 48% 52% / 46% 52% 48% 54%;
+    transform: translate(-50%, -55%) scale(0.96) rotate(-3deg);
+  }
+}
+
+@keyframes twinkle-1 {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.2; }
+}
+@keyframes twinkle-2 {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+.mobile-blob {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -55%);
+  background: radial-gradient(
+    circle at 38% 38%,
+    rgba(37, 99, 235, 0.55) 0%,
+    rgba(168, 85, 247, 0.40) 35%,
+    rgba(34, 211, 238, 0.30) 65%,
+    transparent 100%
+  );
+  filter: blur(28px);
+  opacity: 0.9;
+  animation: blob-morph 8s ease-in-out infinite;
+}
+
+/* Two star layers via box-shadow, offset by animation phase */
+.mobile-stars-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.mobile-stars-layer::before,
+.mobile-stars-layer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+}
+.mobile-stars-layer::before {
+  box-shadow:
+    24vw 8vh 0 0.6px rgba(140,207,255,0.65),
+    72vw 5vh 0 0.4px rgba(200,230,255,0.55),
+    15vw 22vh 0 0.8px rgba(140,207,255,0.50),
+    88vw 18vh 0 0.5px rgba(255,255,255,0.45),
+    45vw 12vh 0 0.7px rgba(34,211,238,0.55),
+    62vw 28vh 0 0.4px rgba(200,230,255,0.40),
+    8vw 35vh 0 0.6px rgba(140,207,255,0.55),
+    92vw 42vh 0 0.5px rgba(255,255,255,0.50),
+    33vw 48vh 0 0.8px rgba(34,211,238,0.60),
+    78vw 55vh 0 0.4px rgba(200,230,255,0.45),
+    18vw 62vh 0 0.6px rgba(140,207,255,0.50),
+    55vw 38vh 0 0.5px rgba(255,255,255,0.55),
+    4vw 72vh 0 0.7px rgba(34,211,238,0.45),
+    68vw 68vh 0 0.4px rgba(200,230,255,0.50),
+    42vw 78vh 0 0.6px rgba(140,207,255,0.55),
+    85vw 82vh 0 0.5px rgba(255,255,255,0.40),
+    28vw 88vh 0 0.8px rgba(34,211,238,0.50),
+    95vw 32vh 0 0.4px rgba(200,230,255,0.45),
+    52vw 92vh 0 0.6px rgba(140,207,255,0.55),
+    12vw 48vh 0 0.5px rgba(255,255,255,0.50),
+    38vw 15vh 0 0.7px rgba(34,211,238,0.45),
+    82vw 72vh 0 0.4px rgba(200,230,255,0.55),
+    6vw 85vh 0 0.5px rgba(140,207,255,0.40),
+    75vw 92vh 0 0.6px rgba(255,255,255,0.50),
+    48vw 58vh 0 0.5px rgba(34,211,238,0.55),
+    22vw 42vh 0 0.4px rgba(200,230,255,0.45),
+    60vw 82vh 0 0.8px rgba(140,207,255,0.50),
+    36vw 32vh 0 0.5px rgba(255,255,255,0.55),
+    90vw 62vh 0 0.6px rgba(34,211,238,0.45),
+    2vw 55vh 0 0.4px rgba(200,230,255,0.50);
+  animation: twinkle-1 4s ease-in-out infinite;
+}
+.mobile-stars-layer::after {
+  box-shadow:
+    16vw 3vh 0 0.5px rgba(255,255,255,0.50),
+    58vw 10vh 0 0.7px rgba(140,207,255,0.55),
+    80vw 25vh 0 0.4px rgba(34,211,238,0.50),
+    30vw 18vh 0 0.6px rgba(200,230,255,0.60),
+    70vw 38vh 0 0.5px rgba(140,207,255,0.45),
+    10vw 45vh 0 0.8px rgba(255,255,255,0.50),
+    50vw 52vh 0 0.4px rgba(34,211,238,0.55),
+    88vw 48vh 0 0.6px rgba(200,230,255,0.45),
+    25vw 65vh 0 0.5px rgba(140,207,255,0.55),
+    65vw 75vh 0 0.7px rgba(255,255,255,0.50),
+    40vw 85vh 0 0.4px rgba(34,211,238,0.45),
+    95vw 15vh 0 0.5px rgba(200,230,255,0.55),
+    3vw 92vh 0 0.6px rgba(140,207,255,0.50),
+    55vw 22vh 0 0.5px rgba(255,255,255,0.45),
+    78vw 88vh 0 0.8px rgba(34,211,238,0.55),
+    20vw 75vh 0 0.4px rgba(200,230,255,0.50),
+    44vw 42vh 0 0.6px rgba(140,207,255,0.55),
+    86vw 58vh 0 0.5px rgba(255,255,255,0.50),
+    14vw 30vh 0 0.7px rgba(34,211,238,0.45),
+    66vw 48vh 0 0.4px rgba(200,230,255,0.55);
+  animation: twinkle-2 5s ease-in-out infinite;
+}
+
 /* ───────────────────────── Reduced motion ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
