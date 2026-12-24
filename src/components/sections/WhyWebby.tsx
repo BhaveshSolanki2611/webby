@@ -20,7 +20,7 @@ const reasons = [
     icon: Rocket,
     title: "Speed without compromise",
     description:
-      "A demo in 3–5 days, with no shortcuts on quality. Scalable, secure and performant from the first line of code.",
+      "A demo ready in a week, with no shortcuts on quality. Scalable, secure and performant from the first line of code.",
   },
   {
     icon: Globe,

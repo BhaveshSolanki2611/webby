@@ -72,6 +72,15 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "raw.githubusercontent.com" },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/book",
+        destination: "/#contact",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

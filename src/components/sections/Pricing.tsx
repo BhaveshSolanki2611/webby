@@ -6,16 +6,16 @@ import { Button } from "@/components/ui/Button";
 const demoIncludes = [
   "A live, working demo of your site",
   "Your chosen layout & key features",
-  "3–5 day turnaround",
+  "Demo ready in a week",
   "A walkthrough call — no obligation",
 ];
 
 const buildIncludes = [
   "Everything in the demo, refined",
   "Full production build & polish",
-  "Hosting, domain & SSL setup",
+  "Hosting, domain & SSL setup (client owns domain)",
   "AI, payments, bookings & integrations",
-  "Post-launch support & updates",
+  "Post-launch support & optional care plan",
   "100% ownership of code & content",
 ];
 
@@ -26,7 +26,7 @@ export function Pricing() {
         <SectionHeading
           eyebrow="Pricing"
           title="Start free. Pay only when you're impressed."
-          subtitle="No upfront fees, no risk. See your website first — then get a clear, custom quote with no surprises."
+          subtitle="Free demo first. 50% advance only after you approve a written quote — balance before launch, zero surprises."
         />
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
@@ -35,7 +35,7 @@ export function Pricing() {
             <div className="flex h-full flex-col rounded-3xl border border-line bg-bg-card/60 p-8">
               <h3 className="text-lg font-semibold">Free Demo</h3>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-4xl font-bold">$0</span>
+                <span className="text-4xl font-bold">₹0 / $0</span>
                 <span className="text-sm text-fg-muted">to start</span>
               </div>
               <p className="mt-3 text-sm text-fg-muted">

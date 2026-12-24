@@ -43,9 +43,10 @@ export function Hero() {
         </div>
       )}
 
-      {/* Readability vignette — darker toward the lower text + edges */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_70%_60%_at_50%_38%,transparent_0%,rgba(6,7,16,0.35)_55%,rgba(6,7,16,0.92)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-1/2 bg-gradient-to-t from-bg via-bg/70 to-transparent" />
+      {/* Readability vignette — darker behind headline + edges so text stays high-contrast over the 3D field */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_62%_56%_at_50%_46%,rgba(6,7,16,0.58)_0%,rgba(6,7,16,0.68)_58%,rgba(6,7,16,0.95)_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-bg/85 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-1/2 bg-gradient-to-t from-bg via-bg/75 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
         <motion.div
@@ -95,7 +96,7 @@ export function Hero() {
           className="mx-auto mt-7 max-w-2xl text-pretty text-base text-fg-muted sm:text-lg"
         >
           We design and build a custom, fully-working demo of your website{" "}
-          <span className="text-fg">free in 3–5 days</span> — then take it live with a fast,
+          <span className="text-fg">free, ready in a week</span> — then take it live with a fast,
           secure, enterprise-grade build.
         </motion.p>
 
@@ -130,7 +131,7 @@ export function Hero() {
           className="mx-auto mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-fg-faint"
         >
           <li className="flex items-center gap-1.5">
-            <Clock size={14} className="text-primary" /> Demo in 3–5 days
+            <Clock size={14} className="text-primary" /> Demo ready in a week
           </li>
           <li className="flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-primary" /> No commitment

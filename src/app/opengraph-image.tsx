@@ -53,7 +53,7 @@ export default function OgImage() {
         </div>
 
         <div style={{ display: "flex", marginTop: 28, color: "#9aa3bd", fontSize: 30, maxWidth: 860 }}>
-          Free custom demo in 3–5 days. No commitment. You own everything.
+          Free custom demo ready in a week. No commitment. You own everything.
         </div>
       </div>
     ),

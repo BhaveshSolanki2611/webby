@@ -79,7 +79,7 @@ export const processSteps: ProcessStep[] = [
     title: "We build your demo — free",
     description:
       "Our team designs and builds a live, working demo of your website with the features you love. On us.",
-    duration: "3–5 days",
+    duration: "Ready in a week",
   },
   {
     step: "03",

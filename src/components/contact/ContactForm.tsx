@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 
 const budgets = [
   "Not sure yet",
-  "Under $1,000",
-  "$1,000 – $3,000",
-  "$3,000 – $8,000",
-  "$8,000+",
+  "Under ₹25,000 / $300",
+  "₹25,000 – ₹75,000 / $300 – $1,000",
+  "₹75,000 – ₹2,00,000 / $1,000 – $2,500",
+  "₹2,00,000+ / $2,500+",
 ];
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -99,6 +99,8 @@ export function ContactForm() {
           <input
             id="name"
             placeholder="Jane Doe"
+            required
+            aria-required="true"
             className={fieldClass}
             suppressHydrationWarning
             {...register("name")}
@@ -113,6 +115,8 @@ export function ContactForm() {
             id="email"
             type="email"
             placeholder="jane@business.com"
+            required
+            aria-required="true"
             className={fieldClass}
             suppressHydrationWarning
             {...register("email")}
@@ -161,6 +165,8 @@ export function ContactForm() {
           id="message"
           rows={4}
           placeholder="I run a bakery and need an online store with ordering. I love clean, modern designs…"
+          required
+          aria-required="true"
           className={cn(fieldClass, "resize-y")}
           suppressHydrationWarning
           {...register("message")}

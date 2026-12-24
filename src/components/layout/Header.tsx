@@ -90,7 +90,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mx-4 mt-2 rounded-2xl glass-strong p-4"
+            className="md:hidden mx-4 mt-2 rounded-2xl border border-line bg-[#060710]/95 p-4 shadow-2xl backdrop-blur-xl"
           >
             <ul className="flex flex-col gap-1">
               {siteConfig.nav.map((item) => (

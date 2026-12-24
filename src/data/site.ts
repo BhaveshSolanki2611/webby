@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Webby",
   tagline: "Modern websites that win customers — built in days, not months.",
   description:
-    "Webby designs and builds fast, modern, custom websites for businesses worldwide. Get a free custom demo in 3–5 days, then go live with a production-grade site engineered by a full-stack team.",
+    "Webby designs and builds fast, modern, custom websites for businesses worldwide. Get a free custom demo ready in a week, then go live with a production-grade site engineered by a full-stack team.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://webby.dev",
 
   // Founder
@@ -17,7 +17,7 @@ export const siteConfig = {
     image: "/founder.jpg",
     education: "B.Tech, Electronics & Communication (AI/ML), NSUT New Delhi",
     blurb:
-      "Bhavesh is a full-stack engineer who builds AI-driven applications, blockchain platforms, and scalable web products. As a Founding Engineer at Robotronix & Scalability Technology (RAST), he ships production systems end-to-end — architecture, frontend, backend, databases, DevOps and AI. He codes every Webby project personally, so your website is built on enterprise-grade foundations from day one.",
+      "Bhavesh is a full-stack engineer who builds AI-driven applications, blockchain platforms, and scalable web products. Previously a Founding Engineer (Part-Time, Apr–Sep 2026) at Robotronix & Scalability Technology (RAST), he builds production systems end-to-end — architecture, frontend, backend, databases, DevOps and AI. He codes every Webby project personally, so your website is built on enterprise-grade foundations from day one.",
     stack: [
       "React",
       "Next.js",

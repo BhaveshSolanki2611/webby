@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
   {
     question: "How fast can I get my demo?",
     answer:
-      "Most demos are ready in 3–5 days after our discovery call. Timelines can vary slightly with complexity, but speed without compromising quality is the whole point of Webby.",
+      "Most demos are ready in a week after our discovery call. Timelines can vary slightly with complexity, but speed without compromising quality is the whole point of Webby.",
   },
   {
     question: "How much does the full website cost?",

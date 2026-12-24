@@ -19,7 +19,7 @@ export const team: TeamMember[] = [
     focus: "Engineering & Product",
     image: "/founder.jpg",
     blurb:
-      "Bhavesh is a full-stack engineer who builds AI-driven applications, blockchain platforms, and scalable web products. As a Founding Engineer at Robotronix & Scalability Technology (RAST), he ships production systems end-to-end — architecture, frontend, backend, databases, DevOps and AI. He codes every Webby project personally, so your website is built on enterprise-grade foundations from day one.",
+      "Bhavesh is a full-stack engineer who builds AI-driven applications, blockchain platforms, and scalable web products. Previously a Founding Engineer (Part-Time, Apr–Sep 2026) at Robotronix & Scalability Technology (RAST), he builds production systems end-to-end — architecture, frontend, backend, databases, DevOps and AI. He codes every Webby project personally, so your website is built on enterprise-grade foundations from day one.",
     skills: ["React", "Next.js", "TypeScript", "Node.js", "AI / RAG", "Web3"],
     education: "B.Tech, Electronics & Communication (AI/ML), NSUT New Delhi",
     links: {

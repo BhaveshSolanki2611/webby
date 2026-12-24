@@ -8,7 +8,7 @@ const props = [
     icon: Zap,
     title: "Demo in days",
     description:
-      "No drawn-out sales cycles. See a working prototype of your site in 3–5 days — completely free.",
+      "No drawn-out sales cycles. See a working prototype of your site ready in a week — completely free.",
   },
   {
     icon: Code2,
