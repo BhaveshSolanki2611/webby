@@ -2,14 +2,15 @@
 import {useCallback,useEffect,useRef,useState,type FormEvent} from "react";
 import {ArrowUpRight,ArrowLeft,Download,LockKeyhole,LogOut,RefreshCw,Search,Mail,MessageCircle,Phone} from "lucide-react";
 import {Logo} from "@/components/Mark";
-import {stages,currencies,emptyEditing,type Entry,type Editing} from "@/data/brief";
+import {inboxRows,isDue,totals,remaining} from "@/lib/desk-summary";
+import {stages,sources,currencies,emptyEditing,type Entry,type Editing} from "@/data/brief";
 
 function today(){
   const d=new Date();
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 }
 const when=(time:string)=>new Date(time).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-const due=(e:Entry)=>e.nextDate&&e.nextDate<=today()&&!["Spam","Closed","Delivered"].includes(e.stage);
+const due=(e:Entry)=>isDue(e,today());
 function asCSV(rows:Entry[]){
   const columns=["ref","created","business","name","services","source","preferred","email","phone","timezone","message","link","deadline","budgetCurrency","budget","stage","owner","nextDate","currency","quote","received","receivedOn","receiptNote","note","modified"] as const;
   function protect(value:string|number|string[]){
@@ -45,6 +46,7 @@ export default function Desk(){
   const [items,setItems]=useState<Entry[]>([]),[cursor,setCursor]=useState<string|null>(null);
   const [selected,setSelected]=useState(""),[edit,setEdit]=useState<Editing>(emptyEditing);
   const [filter,setFilter]=useState("All"),[term,setTerm]=useState(""),[owner,setOwner]=useState("All");
+  const [source,setSource]=useState("All"),[sort,setSort]=useState("newest");
   const [busy,setBusy]=useState(false), [notice,setNotice]=useState(""),[error,setError]=useState("");
   const [expires,setExpires]=useState(0),[confirm,setConfirm]=useState("");
   const [mobileDetail,setMobileDetail]=useState(false),[money,setMoney]=useState("INR");
@@ -57,7 +59,7 @@ export default function Desk(){
     setNotice("");setError("");
   },[]);
   const signout=useCallback(()=>{
-    setItems([]);setTerm("");setFilter("All");setOwner("All");setCursor(null);setExpires(0);
+    setItems([]);setSource("All");setSort("newest");setTerm("");setFilter("All");setOwner("All");setCursor(null);setExpires(0);
     select();setState("signin");setMobileDetail(false);
   },[select]);
   const perform=useCallback(async(task:()=>Promise<void>,silent=false)=>{
@@ -114,12 +116,11 @@ export default function Desk(){
     <p>Private to Webby. Signing in ends your previous session. Access expires after two hours.</p></form>:<p>Checking your session…</p>}
     {banner}<a className="gate-link" href="/">View public site ↗</a>
   </div></main>;
-  const entries=items.filter(e=> (filter==="All"||(filter==="Due"?due(e):e.stage===filter)) &&
-    (owner==="All"||owner===e.owner) &&
-    [e.ref,e.business,e.name,e.email,e.phone,e.note,e.message,e.services.join(" "),e.source].join(" ").toLowerCase().includes(term.toLowerCase().trim()));
-  const unpaid=items.filter(e=>e.stage!=="Spam"&&e.stage!=="Closed"&&e.currency===money);
-  const collected=items.filter(e=>e.currency===money&&e.stage!=="Spam").reduce((n,item)=>n+Math.round(item.received*100),0)/100;
-  const pipeline=unpaid.filter(e=>e.stage==="Quoted").reduce((n,item)=>n+Math.round(item.quote*100),0)/100;
+  const entries=inboxRows(items,{status:filter,term,owner,source,sort,currency:money,today:today()});
+  const {quoted,balance,received}=totals(items,money);
+  const show=(value:string)=>{
+    setFilter(value);setTerm("");setOwner("All");setSource("All");setSort(value==="Due"?"next":"newest");setMobileDetail(false);
+  };
   const amount=(n:number)=>money+" "+n.toLocaleString(money==="INR"?"en-IN":"en-US",{maximumFractionDigits:2});
   return <main className="desk">
     <header className="desk-top"><Logo/><a href="/" target="_blank" rel="noopener noreferrer">View site ↗</a>
@@ -132,23 +133,32 @@ export default function Desk(){
       <button className="tool" disabled={!entries.length||busy} onClick={()=>{if(window.confirm("Download a private CSV of the "+entries.length+" filtered enquiries on this device?"))download(new Blob([asCSV(entries)],{type:"text/csv;charset=utf-8"}),"webby-enquiries-"+today()+".csv");}}><Download size={15}/>Export visible</button></div>
     </div>
     <div className="stats">
-      <button onClick={()=>{setFilter("New");setTerm("");setOwner("All");}}>New briefs<b>{items.filter(e=>e.stage==="New").length}</b></button>
-      <button onClick={()=>{setFilter("Due");setTerm("");setOwner("All");}}>Follow-ups due<b>{items.filter(due).length}</b></button>
-      <article>Quotes outstanding<b>{amount(pipeline)}</b></article><article>Receipts logged<b>{amount(collected)}</b></article>
+      <button aria-pressed={filter==="New"} onClick={()=>show(filter==="New"?"All":"New")}>New briefs<b>{items.filter(e=>e.stage==="New").length}</b></button>
+      <button aria-pressed={filter==="Due"} onClick={()=>show(filter==="Due"?"All":"Due")}>Follow-ups due<b>{items.filter(due).length}</b></button>
+      <button aria-pressed={filter==="Estimate"} onClick={()=>show(filter==="Estimate"?"All":"Estimate")}>Pending quotes<b>{amount(quoted)}</b></button>
+      <button aria-pressed={filter==="Balance"} onClick={()=>show(filter==="Balance"?"All":"Balance")}>Won &amp; delivered balance<b>{amount(balance)}</b></button>
+      <button aria-pressed={filter==="Receipt"} onClick={()=>show(filter==="Receipt"?"All":"Receipt")}>Receipts logged<b>{amount(received)}</b></button>
     </div>
-    <p className="stats-foot">{cursor?"Only loaded enquiries are included. Load more below. ":""}Amounts are entered by the team. No bank sync or currency conversion. {busy&&"Working…"}</p>
+    <p className="stats-foot">{cursor?"Only loaded enquiries are included. Load more below. ":""}Totals cover all loaded records. Choose a total to filter below. Values are entered manually, with no bank sync or currency conversion. {busy&&"Working…"}</p>
     {banner}
     <div className={"desk-grid"+(mobileDetail&&active?" detail-open":"")}>
     <aside className="queue">
       <label className="lookup"><Search size={17}/><input type="search" placeholder="Name, company, service, ID…" aria-label="Find an enquiry" value={term} onChange={e=>setTerm(e.target.value)}/></label>
       <div className="selectors">
-       <select aria-label="Filter stage" value={filter} onChange={e=>setFilter(e.target.value)}><option value="All">All stages</option><option value="Due">Due now</option>{stages.map(s=><option key={s}>{s}</option>)}</select>
+       <select aria-label="Filter stage" value={filter} onChange={e=>setFilter(e.target.value)}><option value="All">All stages</option><option value="Due">Due now</option><option value="Estimate">Quotes · {money}</option><option value="Balance">Balance · {money}</option><option value="Receipt">Receipts · {money}</option>{stages.map(s=><option key={s}>{s}</option>)}</select>
        <select aria-label="Filter owner" value={owner} onChange={e=>setOwner(e.target.value)}><option value="All">All owners</option><option>Unassigned</option><option>Bhavesh</option><option>Arjun</option></select>
       </div>
+      <div className="selectors">
+       <select aria-label="Filter source" value={source} onChange={e=>setSource(e.target.value)}><option value="All">All sources</option>{sources.map(s=><option key={s}>{s}</option>)}</select>
+       <select aria-label="Sort enquiries" value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="next">Follow-up date</option></select>
+      </div>
+      <div className="queue-count"><span aria-live="polite">{entries.length} of {items.length} loaded</span><button onClick={()=>show("All")}>Clear filters</button></div>
       <div className="desk-list">{entries.map(e=><button key={e.id} className={e.id===selected?"current":""} disabled={busy}
         onClick={()=>{if(e.id!==selected){if(!safeSwitch())return;select(e);}setMobileDetail(true);}}>
         <span><b>{e.business||e.name}</b><small>{e.stage}</small></span><span>{e.services.join(" · ")}</span>
         <span>{e.ref} · {when(e.created)}{due(e)&&<small className="flag">Due</small>}</span>
+        {e.nextDate&&<span>Follow-up · {e.nextDate}</span>}
+        {remaining(e)>0&&<span>Balance · {e.currency} {remaining(e).toLocaleString("en-IN")}</span>}
       </button>)}
       {!entries.length&&<p className="blank">{items.length?"No matches in the loaded records.":"Your inbox is clear. New briefs will appear here when you refresh."}</p>}</div>
       {cursor&&<button className="tool" disabled={busy} onClick={()=>perform(()=>load(cursor))}>Load more</button>}
@@ -156,6 +166,7 @@ export default function Desk(){
     <section className="detail">
      {active?<div key={active.id}>
       <button className="back tool" onClick={()=>setMobileDetail(false)}><ArrowLeft size={15}/>All enquiries</button>
+      {!entries.some(e=>e.id===active.id)&&<p className="filter-hint" role="status">This open enquiry is outside your filters. Select a match or clear the filters.</p>}
       <div className="detail-top"><span>{active.ref} · {when(active.created)}</span><b>{active.source}</b></div>
       <h2>{active.name}</h2><p>{active.business||"Individual"} · Prefers {active.preferred}</p>
       <div className="contact-options">

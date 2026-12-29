@@ -1,3 +1,11 @@
+.check-brief{border:1px solid var(--line);border-radius:13px;padding:0 16px;overflow-wrap:anywhere;background:#f9f9f8;font-size:15px}
+.check-brief summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:15px 0;font-weight:620}
+.check-brief summary:after{content:"+";font-size:19px;line-height:1}
+.check-brief[open] summary:after{content:"−"}
+.check-brief summary span{margin-left:auto;font-size:13px;font-weight:500;color:var(--soft)}
+.check-brief p{white-space:pre-line;margin-bottom:9px}
+.check-brief button{color:var(--blue);margin-bottom:8px}
+.brief-card.receipt .copy-receipt{min-height:44px;font-weight:570;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .brief-card{background:#fff;border-radius:22px;padding:clamp(25px,3vw,54px);color:var(--ink);align-self:start}
 .form-head,.form-bottom,.guide-head,.guide-send,.guide-head>div,.guide-quick,.tags,.budget-input,.guide-tools{display:flex;align-items:center;gap:10px}
 .form-head,.form-bottom,.guide-head{justify-content:space-between}

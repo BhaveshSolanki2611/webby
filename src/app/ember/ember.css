@@ -15,6 +15,9 @@
 .count button:disabled,.coffee-btn:disabled{cursor:default;opacity:.55}
 .coffee-card h3{font-size:17px;margin:22px 0 14px;letter-spacing:-.025em}
 .slots button{flex:1;font-size:14px;font-weight:560;min-height:42px}
+.coffee-btn:disabled{opacity:1;color:#693921;background:#eeddc6;cursor:default}
+.coffee-btn span{text-align:left;line-height:1.4}
+.coffee-btn strong{flex-shrink:0;font-weight:650;margin-left:5px}
 .slots button:disabled{color:#64574c;background:#ebe2d7;text-decoration:line-through;cursor:not-allowed}
 .slot-note{font-size:13px;color:#66564b;margin-top:8px}
 .coffee-lead{display:block;font-weight:650;margin:16px 0;text-align:center;text-decoration:underline;text-underline-offset:4px;color:#5c2711}

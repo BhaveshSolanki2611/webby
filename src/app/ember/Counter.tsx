@@ -26,8 +26,8 @@ export default function Counter(){
     </>}
    </div>
    {step===3?<button className="coffee-btn" onClick={reset}>{t("Try another order","नया ऑर्डर")}<RotateCcw size={18}/></button>:<button className="coffee-btn" disabled={!time} onClick={()=>set(step+1)}>
-     {[t("Request pickup","पिकअप का अनुरोध"),t("See counter view","काउंटर देखें"),t("Confirm pickup","पिकअप पक्का करें")][step]}
-     {step===0?rupees:step===1?<ArrowRight size={17}/>:<Check size={17}/>}
+     <span>{!time?t("Choose a pickup time","पिकअप का समय चुनें"):[t("Request pickup","पिकअप का अनुरोध"),t("See counter view","काउंटर देखें"),t("Confirm pickup","पिकअप पक्का करें")][step]}</span>
+     {step===0?<strong>{rupees}</strong>:step===1?<ArrowRight size={17}/>:<Check size={17}/>}
    </button>}
    {step===3&&<a className="coffee-lead" href="/?brief=ember#contact">{t("Want this for your café? Talk to Webby ↗","अपने कैफ़े के लिए वेब्बी से बात करें ↗")}</a>}
    <div className="coffee-bottom"><span>{step===2?t("Café view","कैफ़े"):t("Customer view","ग्राहक")} · {step+1}/4</span><button type="button" onClick={reset}>{t("Reset","फिर से")}</button></div>

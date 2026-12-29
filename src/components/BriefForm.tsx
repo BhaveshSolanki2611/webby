@@ -14,6 +14,7 @@ function serialise(file:File):Promise<Upload> {
 }
 export default function BriefForm(){
  const [brief,setBrief]=useState(emptyBrief),[file,setFile]=useState<File|null>(null);
+ const [copied,setCopied]=useState(false);
  const [stage,setStage]=useState(1),[error,setError]=useState(""),[busy,setBusy]=useState(false),[ref,setRef]=useState("");
  const id=useRef(""),title=useRef<HTMLHeadingElement>(null),upload=useRef<HTMLInputElement>(null);
  const edit=(patch:Partial<Brief>)=>{setBrief(prev=>({...prev,...patch}));setError("");id.current="";};
@@ -70,7 +71,7 @@ export default function BriefForm(){
      if(res.status===429){setError("Please wait a minute before retrying, or use WhatsApp or email.");return;}
      const result=await res.json();
      if(!res.ok||!result.ok||!result.ref){setError(result.error||"Delivery unconfirmed. Retry or use the email link.");return;}
-     setRef(result.ref);setFile(null);setBrief(emptyBrief());id.current="";
+     setCopied(false);setRef(result.ref);setFile(null);setBrief(emptyBrief());id.current="";
      requestAnimationFrame(()=>{title.current?.focus();});
    }catch{
      setError("We couldn’t confirm delivery. Your brief is still here. Retry or copy it into an email.");
@@ -85,6 +86,10 @@ export default function BriefForm(){
  const fallback=[brief.source==="Free demo"?"Free website demo":"Project enquiry",brief.name,brief.business,brief.services.join(", "),brief.message,brief.link,brief.budget&&brief.currency+" "+brief.budget,brief.deadline,brief.preferred,brief.phone,brief.email,brief.timezone].filter(Boolean).join("\n");
  if(ref)return <div className="brief-card receipt" role="status">
    <CheckCircle2 size={46}/><h3 tabIndex={-1} ref={title}>Brief received.</h3><p>Save this reference for your conversation with the studio.</p><strong>{ref}</strong>
+   <button type="button" className="copy-receipt" onClick={async()=>{
+     try{await navigator.clipboard.writeText(ref);setCopied(true);}
+     catch{const node=title.current?.parentElement?.querySelector("strong");if(node)window.getSelection()?.selectAllChildren(node);}
+   }}>{copied?"Reference copied ✓":"Copy reference"}</button>
    <p>We’ll review the details and use your preferred contact method. No work or payment has been agreed.</p>
    <button type="button" className="inline-link" onClick={()=>{setRef("");changeStage(1);}}>Send a different enquiry <ArrowRight size={18}/></button>
  </div>;
@@ -116,6 +121,15 @@ export default function BriefForm(){
          <p>Share only material you have permission to send. Leave out personal IDs, passwords and payment details.</p>
        </details>
      </div>:<div key="details" className="form-stack">
+       <details className="check-brief">
+         <summary>Review your brief <span>{tags.length} {tags.length===1?"service":"services"}</span></summary>
+         <p><b>{tags.join(" · ")}</b></p><p>{brief.message}</p>
+         {!!brief.budget&&<p>Budget · {brief.currency} {brief.budget}</p>}
+         {!!brief.deadline&&<p>Target date · {brief.deadline}</p>}
+         {!!brief.link&&<p>Reference · {brief.link}</p>}
+         {!!file&&<p>Attachment · {file.name}</p>}
+         <button type="button" className="inline-link" onClick={()=>changeStage(1)}>Edit project details <ArrowLeft size={16}/></button>
+       </details>
        <div className="brief-summary"><strong>{tags.join(" · ")}</strong><p>{brief.message}</p>{file&&<small>Attached · {file.name}</small>}</div>
        <div className="form-two">
         <label>Your name<input required autoComplete="name" name="name" maxLength={100} value={brief.name} onChange={e=>edit({name:e.target.value})}/></label>

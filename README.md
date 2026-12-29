@@ -41,8 +41,8 @@ There is a single operator session, with a two-hour maximum. A fresh login inval
 ## Operating the inbox
 
 1. Confirm a receipt reference before counting an enquiry. The server handles retries and guards conflicting edits. Refresh if another session has changed the record.
-2. Filter by owner and stage, then search for the reference, customer or service. Load all relevant pages before exporting or using totals. Verify the customer identity and scope before following links. Treat attachments as untrusted even when the file signature matches.
-3. Record agreed quotes separately from confirmed receipts. Amounts are cumulative for one enquiry in its selected currency. A payment needs a date and brief internal reference. No bank sync, exchange rates or automated outreach.
+2. Filter by owner, source or stage, then search for the reference, customer or service. Selecting a total filters the queue. Clear filters to return to all records. A warning identifies an open enquiry that is outside the current results. Load all relevant pages before exporting or using totals. Verify the customer identity and scope before following links. Treat attachments as untrusted even when the file signature matches.
+3. Record agreed quotes separately from confirmed receipts. Amounts are cumulative for one enquiry in its selected currency. Pending quotes include the Quoted stage. The balance total adds positive quote amounts left after recorded payments on Won and Delivered work. Follow-up dates on delivered projects can still flag an unpaid balance. The receipts total includes closed projects and excludes spam. Totals cover loaded records regardless of search filters. A payment needs a date and brief internal reference. No bank sync, exchange rates or automated outreach.
 4. CSV includes only visible records and contains personal information. Keep it private. It does not include attachments. Review retention on closure. Erasure requires the matching reference and removes the live record and its attached file. Handle private backups separately.
 
 ## Release checks
