@@ -1,29 +1,129 @@
-import { Hero } from "@/components/sections/Hero";
-import { TrustStrip } from "@/components/sections/TrustStrip";
-import { ValueProps } from "@/components/sections/ValueProps";
-import { Services } from "@/components/sections/Services";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Portfolio } from "@/components/sections/Portfolio";
-import { WhyWebby } from "@/components/sections/WhyWebby";
-import { Founder } from "@/components/sections/Founder";
-import { Pricing } from "@/components/sections/Pricing";
-import { Faq } from "@/components/sections/Faq";
-import { Contact } from "@/components/sections/Contact";
+import {ArrowUpRight,ArrowDown,Plus,ArrowRight,Play,Check} from "lucide-react";
+import {siteConfig as site,contact,social} from "@/data/site";
+import {capabilities,questions,people} from "@/data/studio";
+import {projects} from "@/data/projects";
+import BriefForm from "@/components/BriefForm";
+import type { Metadata } from "next";
 
-export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <TrustStrip />
-      <ValueProps />
-      <Services />
-      <HowItWorks />
-      <Portfolio />
-      <WhyWebby />
-      <Founder />
-      <Pricing />
-      <Faq />
-      <Contact />
-    </>
-  );
+export const metadata: Metadata={alternates:{canonical:"/"}};
+
+const showcases=[
+  {id:"ember",name:"Ember Coffee",type:"Ordering experience · Motion",note:"Studio concept",url:"/ember/",image:"ember",alt:"Two Ember cups in afternoon sunlight"},
+  {id:"digital-twin",name:"Digital Twin",type:"Interactive 3D · Engineering",note:"Founder project",image:"twin",alt:"A silver impeller rendered against bright orange"},
+  {id:"ask-my-pdf",name:"PDF Support Copilot",type:"Document search · AI",note:"Founder project"},
+  {id:"gs-portfolio",name:"Gracy Singh",type:"Portfolio · Web design",note:"Client project"}
+];
+const more = [
+  ["Robotronix","Product site","robotronix"],["Credit Card Advisor","Recommendation app","credit-card-rec"],
+  ["Digital Twin Viewer","3D on the web","digital-twin"],["Solana Token Platform","Web3 interface","solana-token"],
+  ["ShadowWallet","Source repository","shadow-wallet"],["Movie discovery","Search & discovery","react-movie"],["WeatherWave","Data visualisation","weatherwave"]
+];
+
+function ProjectArt({id}:{id:string}){
+  if(id==="ask-my-pdf")return <div aria-hidden="true" className="pdf-art">
+    <div className="paper-stack"><div/><div/><div/><div/><div/><div/><div className="paper">
+      <span>Support handbook</span><b>02.</b>
+      <i/><i/><i/><i/><i/><i/><i/><i/>
+    </div></div>
+    <div className="excerpt"><span><Check size={15}/> Source found</span>Page 12&nbsp; ↗</div>
+  </div>;
+  return <div className="gracy-art" aria-hidden="true">
+    <div className="gracy-type">Gracy <em>Singh</em><small>Data analyst</small></div>
+    <div className="gracy-chart">{[19,24,27,32,39,55,68,80,87,71,59,44,36,40,46,55,82,99,96,84,64,51,46,43,51,65,82,103,115].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div>
+  </div>;
+}
+function Work(){
+ return <section className="wrap work" id="work">
+  <div className="work-line">
+    <h2>Selected work<span className="period">.</span></h2>
+    <a className="inline-link" href="/motion/"><span className="play-icon"><Play size={12} fill="currentColor"/></span> Watch our films <ArrowUpRight size={17}/></a>
+  </div>
+  <div className="work-grid">
+    {showcases.map(({name,id,type,note,url,image,alt})=>{
+      const href=url??projects.find(p=>p.id===id)!.liveUrl!;
+      const external=href.startsWith("https:");
+      return <article key={id}><a className="case-link" href={href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined}>
+        <div className="case-art">
+          {image?<img width="1400" height="933" loading="lazy" src={"/"+image+".webp"} srcSet={"/"+image+"-s.webp 640w, /"+image+".webp 1400w"} sizes="(max-width: 740px) 92vw, 44vw" alt={alt}/>:<ProjectArt id={id}/>}
+          <span className="work-button">{external?<ArrowUpRight/>:<ArrowRight/>}</span>
+        </div>
+        <div className="case-description"><div><h3>{name}</h3><p>{type}</p></div><small>{note}</small>{external&&<span className="sr-only">Opens in a new tab</span>}</div>
+      </a></article>;
+    })}
+  </div>
+  <details className="more-projects">
+    <summary>More from the founder’s portfolio <Plus/></summary>
+    <div>{more.filter(row=>row[2]!=="digital-twin").map(([name,type,id])=>{
+      const project=projects.find(p=>p.id===id)!;
+      return <a key={id} href={project.liveUrl||project.repoUrl} target="_blank" rel="noopener noreferrer"><b>{name}</b><span>{type}</span><ArrowUpRight/></a>;
+    })}</div>
+  </details>
+ </section>;
+}
+function Contact(){
+ return <section className="inquire" id="contact">
+  <div className="wrap two-col">
+    <div className="contact-copy">
+      <p className="kicker">Get in touch</p>
+      <h2>What’s <br/>on your <em>mind?</em></h2>
+      <p>Tell us what you’d like your customers to do. We’ll review your brief and reply with questions or a proposed next step.</p>
+      <a className="direct" href={"mailto:"+contact.emailOfficial}>{contact.emailOfficial}<ArrowUpRight size={19}/></a>
+      <a className="direct" target="_blank" rel="noreferrer" href={contact.whatsapp}>WhatsApp · {contact.phone}<ArrowUpRight size={19}/></a>
+      {contact.calLink&&/^[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+$/.test(contact.calLink)&&<a className="direct" href={"https://cal.com/"+contact.calLink}>Schedule a call <ArrowUpRight size={19}/></a>}
+    </div>
+    <BriefForm/>
+  </div>
+ </section>;
+}
+const org={"@context":"https://schema.org","@type":"Organization",name:"Webby",url:site.url,description:site.description,logo:site.url+"/icon.svg",email:contact.emailOfficial,telephone:contact.phone,
+ address:{"@type":"PostalAddress",addressLocality:"New Delhi",addressCountry:"IN"},sameAs:[social.Instagram,social.YouTube],
+ founder:people.map(p=>({"@type":"Person",name:p.name,jobTitle:p.role})),knowsAbout:capabilities.map(x=>x.name)};
+export default function Home(){
+ return <>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(org).replace(/</g,"\\u003c")}}/>
+  <section className="wrap hero" aria-labelledby="hero-heading">
+   <div className="hero-text">
+    <p className="kicker"><span className="live-dot"/>Independent digital studio · New Delhi</p>
+    <h1 id="hero-heading">Websites, apps<br/>&amp; <em>motion.</em></h1>
+    <p className="intro">We build websites that take bookings, apps that run your business and films that show how it all works.</p>
+    <div className="actions">
+      <a className="pill blue" href="#contact">Start a project <ArrowUpRight size={21}/></a>
+      <a className="inline-link" href="#work">Explore work <ArrowDown size={18}/></a>
+    </div>
+   </div>
+   <div className="fold" aria-hidden="true"><img width="1400" height="933" fetchPriority="high" src="/fold.webp" srcSet="/fold-s.webp 640w, /fold.webp 1400w" sizes="(max-width:740px) 90vw, 46vw" alt=""/></div>
+  </section>
+  <Work/>
+  <section className="wrap band two-col" id="services">
+    <div><p className="kicker"><span className="live-dot"/>Services</p><h2>What we <br/><em>make.</em></h2></div>
+    <div className="accordion">{capabilities.map(({name,copy,items},i)=><details key={name} id={"service-"+i} name="services" open={i===0}>
+      <summary><small>0{i+1}</small>{name}<Plus/></summary>
+      <p>{copy}</p><p className="subtle">{items}</p>
+    </details>)}</div>
+  </section>
+  <section className="process" id="why">
+   <div className="wrap" id="how-it-works">
+    <div className="process-head"><h2>See it <em>before</em><br/>you commit.</h2><a href="/?brief=demo#contact" className="pill white">Request a free website demo <ArrowUpRight size={19}/></a></div>
+    <ol>
+     <li><span>01 &nbsp; / &nbsp; Discovery</span><h3>Tell us the goal.</h3><p>More enquiries, simpler checkout or fewer phone calls? We’ll map the step that matters most.</p></li>
+     <li><span>02 &nbsp; / &nbsp; Demo</span><h3>Try the first flow.</h3><p>For a website, we can show you a working preview, usually within a week of our call. There’s no charge or obligation.</p></li>
+     <li><span>03 &nbsp; / &nbsp; Delivery</span><h3>Agree, build, launch.</h3><p>Review a written quote, timeline and handover plan. Once approved, we build, test and walk your team through it.</p></li>
+    </ol>
+   </div>
+  </section>
+  <section className="wrap band two-col studio" id="studio">
+    <div id="team"><p className="kicker"><span className="live-dot"/>The studio</p><h2>Meet the <br/><em>founders.</em></h2><p className="intro">Based in New Delhi, working with teams worldwide. You’ll talk directly to the people responsible for your project.</p>
+      <a href={social.Instagram} className="inline-link" target="_blank" rel="noreferrer">@webby_websites <ArrowUpRight size={18}/></a>
+    </div>
+    <div className="founders">{people.map(p=><article key={p.name}>
+      <div className={"portrait "+p.image}><img loading="lazy" width="720" height="900" src={"/"+p.image+".webp"} alt={p.name}/></div>
+      <h3>{p.name}</h3><strong>{p.role}</strong><p>{p.intro}</p>
+    </article>)}</div>
+  </section>
+  <section className="wrap band two-col faq" id="faq">
+    <div><p className="kicker"><span className="live-dot"/>FAQ</p><h2>Good to <br/><em>know.</em></h2></div>
+    <div className="accordion">{questions.map(({id,q,a})=><details key={id} id={id} name="questions"><summary>{q}<Plus/></summary><p>{a}</p></details>)}</div>
+  </section>
+  <Contact/>
+ </>;
 }

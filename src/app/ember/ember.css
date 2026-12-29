@@ -1,0 +1,23 @@
+.case-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6%;padding-block:64px 88px;border-bottom:1px solid var(--line)}
+.case-page h1{font-size:clamp(54px,5.6vw,99px);margin:18px 0 25px}
+.case-page .kicker{margin-top:48px}
+.case-how{margin:24px 0;padding-left:22px;display:grid;gap:9px}
+.case-note{font-size:14px;color:var(--soft)}
+.coffee-bar{display:grid;place-items:center;padding:55px 8%;border-radius:22px;background:#482817;background-image:radial-gradient(ellipse at 10% 0,#80492b,transparent 70%)}
+.coffee-card{border-radius:22px;background:#fff9eb;color:#321b13;padding:20px;width:min(100%,390px);box-shadow:0 18px 27px -17px #1f090999}
+.coffee-top,.count,.drink,.coffee-bottom,.slots,.coffee-btn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.coffee-top b,.ticket b{font:italic 42px/1 var(--serif);letter-spacing:-.05em}
+.coffee-top button,.coffee-bottom button{font-size:14px;font-weight:610;text-decoration:underline;padding:5px}
+.coffee-card img{margin:18px 0;border-radius:13px;width:100%;aspect-ratio:2.2;object-fit:cover}
+.drink h2{font-size:23px;letter-spacing:-.05em}
+.drink p{font-size:13px;color:#754f41;margin-top:6px}
+.count button,.slots button{background:#f0e6d6;border-radius:8px;display:grid;place-items:center;min-height:36px;min-width:33px}
+.count button:disabled,.coffee-btn:disabled{cursor:default;opacity:.55}
+.coffee-card h3{font-size:17px;margin:22px 0 14px;letter-spacing:-.025em}
+.slots button{flex:1;font-size:14px;font-weight:560;min-height:42px}
+.slots button[aria-pressed=true],.ticket.green{background:#164b33;color:white}
+.coffee-btn{background:#793419;color:white;font-size:16px;font-weight:550;padding:14px 16px;border-radius:11px;width:100%;margin-top:24px}
+.coffee-bottom{margin-top:12px;font-size:13px}
+.ticket{display:grid;text-align:center;padding:36px 0;gap:9px;background:#773a21;color:white;border-radius:14px;margin:21px 0}
+.coffee-note{font-size:16px;margin:23px 0}
+@media(max-width:870px){.case-page{grid-template-columns:1fr;gap:35px;padding-top:30px}.coffee-bar{padding:26px 4%}.case-page .kicker{margin-top:25px}.case-page .actions{flex-wrap:wrap;gap:12px}.coffee-card{padding:16px}.slots button{font-size:13px}}

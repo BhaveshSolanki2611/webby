@@ -1,45 +1,48 @@
 # Webby
 
-Premium agency website for **Webby** — we build modern, custom websites for businesses worldwide, with a **free demo in 3–5 days**.
+Webby’s studio, project enquiry form, public guide and private inbox. The public portfolio lives at [webby-websites.netlify.app](https://webby-websites.netlify.app/).
 
-Built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, React Three Fiber (3D), GSAP/Framer Motion, and Lenis smooth scroll. Contact leads are emailed via Resend; calls are booked via an embedded Cal.com widget.
+## Local review
 
-## Getting started
+Use Node 24 and npm in a fresh working copy.
 
-```bash
-npm install
-cp .env.example .env.local   # then fill in the values
-npm run dev                  # http://localhost:3000
+```sh
+npm ci
+npm run setup:local
+npm run check
+npm start
 ```
 
-## Environment variables
+Visit [the home page](http://127.0.0.1:3477/) and [the studio desk](http://127.0.0.1:3477/admin/) in the same browser. The second command is one-time setup. It refuses to overwrite existing local settings. The local key is in `.private/local.key`. Treat it as a password. Use made-up test data only.
 
-See [.env.example](.env.example). For the contact form and booking to fully work in production:
+- `npm run check` runs TypeScript, integration tests and the static build.
+- `npm run dev` previews the Next.js front end. For working forms and sign-in, use the built preview with `npm start`. Rebuild after front-end edits.
+- Browser code and content are under `src/`. Update services, contacts and people in `src/data/`. Keep guide answers consistent with public copy and extend the tests when changing them.
+- The guide ranks public information on the device and links its sources. Where the browser already has a compatible language model, it can choose public sentences. Other browsers get direct excerpts. No remote inference, paid models, customer files or private records are used.
+- `/ember/` is a simulation. It cannot place or charge for an order. The shorts on `/motion/` start on demand and have WebVTT captions.
 
-| Variable | What it does | Where to get it |
-| --- | --- | --- |
-| `RESEND_API_KEY` | Sends contact-form leads to your inbox | [resend.com](https://resend.com) (free tier) |
-| `CONTACT_FROM_EMAIL` | Verified "from" sender | Use `onboarding@resend.dev` for testing, then your own verified domain |
-| `CONTACT_TO_EMAILS` | Where leads are delivered | Already set to the two Webby Gmail addresses |
-| `NEXT_PUBLIC_CALCOM_LINK` | Your Cal.com event, e.g. `webby/intro-call` | [cal.com](https://cal.com) (free) |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO/sitemap | Your production domain |
+## Deploying the studio
 
-> The site runs fine without these set — the contact form shows a friendly WhatsApp/email fallback, and the booking section falls back to WhatsApp + email. Wire the keys in before launch.
+The production build exports static pages for CDN delivery and bundles three Netlify Functions. A static-only copy has no working inbox. Use the lockfile, Node 24 and the settings in `netlify.toml`. Keep the deployed source free of local credentials, local database files and private samples. Existing Vercel deployment hooks for this version are disabled.
 
-## Scripts
+Configure the following server variables for the production site before deploying. Keep them out of the repository, browser bundle, public logs and untrusted builds. Use a different pair for isolated test environments.
 
-- `npm run dev` — local dev server
-- `npm run build` — production build
-- `npm run start` — run the production build
+| Variable | Contents |
+|---|---|
+| WEBBY_KEY | 32 independently random bytes encoded as 64 lowercase hex characters. Retain securely with backups. |
+| WEBBY_ADMIN_SHA256 | Lowercase SHA-256 hex digest of the owner's random high-entropy login key, without trailing whitespace. Give the actual login key only to the operator. |
 
-## Editing content
+The local SQLite store and production storage are separate. Netlify Blobs provides durable site-wide key/value storage with strong reads. Production uses `webby-desk-v1`. Other deploy contexts use a separate store and require their own keys. Credentials are checked before storage access. Records, attachments and session state are encrypted using AES-256-GCM with distinct random nonces. The key also protects request identifiers. Replacing it without migration loses access to existing records. Rotate the owner login by replacing only its digest and redeploying.
 
-- **Contact info, socials, nav, founder bio:** [`src/data/site.ts`](src/data/site.ts)
-- **Portfolio projects:** [`src/data/projects.ts`](src/data/projects.ts)
-- **Services / process steps:** [`src/data/services.ts`](src/data/services.ts)
-- **FAQ:** [`src/data/faqs.ts`](src/data/faqs.ts)
-- **Design tokens (colors, fonts, glass):** [`src/app/globals.css`](src/app/globals.css)
+There is a single operator session, with a two-hour maximum. A fresh login invalidates the previous one. The owner field is for assignments within the studio. No public registration or separate staff accounts. Optional notification variables in `.env.example` require an established mail service and verified sender. By default the inbox is authoritative and notifications are off. Check it directly.
 
-## Deploy
+## Operating the inbox
 
-Push to GitHub and import into [Vercel](https://vercel.com). Add the environment variables in the Vercel dashboard, then deploy. Security headers and CSP are configured in [`next.config.ts`](next.config.ts).
+1. Confirm a receipt reference before counting an enquiry. The server handles retries and guards conflicting edits. Refresh if another session has changed the record.
+2. Filter by owner and stage, then search for the reference, customer or service. Load all relevant pages before exporting or using totals. Verify the customer identity and scope before following links. Treat attachments as untrusted even when the file signature matches.
+3. Record agreed quotes separately from confirmed receipts. Amounts are cumulative for one enquiry in its selected currency. A payment needs a date and brief internal reference. No bank sync, exchange rates or automated outreach.
+4. CSV includes only visible records and contains personal information. Keep it private. It does not include attachments. Review retention on closure. Erasure requires the matching reference and removes the live record and its attached file. Handle private backups separately.
+
+## Release checks
+
+Confirm the homepage, legacy booking redirect, mobile menu, bilingual demo, guide, media playback and captions. Submit a synthetic enquiry, verify its reference from the authenticated desk, test editing, download only the synthetic file, then erase that record and sign out. Never use a public load generator. Review free-plan usage before major promotions. A static front end reduces work per visit, while video delivery, function requests and storage still have limits.

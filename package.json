@@ -1,44 +1,37 @@
 {
   "name": "webby",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Webby — premium websites built for businesses worldwide in days, not months.",
+  "description": "Webby · New Delhi digital studio, client enquiries and private project desk",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "next dev",
+    "setup:local": "node scripts/setup-local.mjs",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "node --import tsx scripts/local.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
-    "@calcom/embed-react": "^1.5.3",
-    "@hookform/resolvers": "^3.10.0",
-    "@react-three/drei": "^10.1.2",
-    "@react-three/fiber": "^9.1.2",
-    "@react-three/postprocessing": "^3.0.4",
-    "@vercel/analytics": "^1.5.0",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.5.0",
-    "gsap": "^3.12.7",
-    "lenis": "^1.1.20",
-    "lucide-react": "^0.475.0",
-    "next": "^15.3.4",
-    "postprocessing": "^6.39.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-hook-form": "^7.54.2",
-    "resend": "^4.1.2",
-    "tailwind-merge": "^2.6.0",
-    "three": "^0.174.0",
-    "zod": "^3.24.2"
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource/instrument-serif": "6.0.0",
+    "@netlify/blobs": "11.1.15",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.0.9",
-    "@types/node": "^22.13.5",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "@types/three": "^0.174.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.0.9",
-    "typescript": "^5.7.3"
+    "@netlify/functions": "7.1.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "0.35.6",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
   }
 }

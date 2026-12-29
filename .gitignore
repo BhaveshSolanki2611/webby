@@ -41,3 +41,12 @@ next-env.d.ts
 .agents
 
 .vercel
+
+.netlify/
+.private/
+*.sqlite*
+*.db
+*.log
+*.backup
+*.env.*
+!.env.example
