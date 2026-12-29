@@ -132,3 +132,14 @@ h2{font-size:clamp(50px,12vw,75px)}
 .work-line h2{font-size:22px}
 .work-line a .play-icon{display:none}
 }
+
+.foot-guide{font-size:15px;line-height:1.25}
+.foot-guide:hover{color:var(--blue)}
+/* Leave a separate hit area when the host adds its own fixed control. */
+html:has(#nl-badge-frame) {scroll-padding-bottom:82px}
+html:has(#nl-badge-frame) .chat-open {bottom:calc(74px + env(safe-area-inset-bottom))}
+html:has(#nl-badge-frame) .legal {padding-bottom:142px}
+@media(max-width:740px){
+ html:has(#nl-badge-frame) .chat-open{right:12px}
+ .case-page .actions .inline-link {padding:6px 0}
+}

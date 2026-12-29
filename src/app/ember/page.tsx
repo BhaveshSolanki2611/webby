@@ -11,7 +11,7 @@ export default function Ember(){
     <h1>Ember <em>Coffee.</em></h1>
     <p className="intro">A customer wants two coffees at 4:30 pm. How do you take the order without making them wait on the phone?</p>
     <ol className="case-how">
-      <li>Choose a quantity and request a pickup slot.</li>
+      <li>Choose one or two cups and request a pickup slot.</li>
       <li>Switch to the counter and confirm the time.</li>
       <li>See the ticket the customer can show on arrival.</li>
     </ol>

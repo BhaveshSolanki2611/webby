@@ -16,7 +16,8 @@ export default function Shell({children}:{children:React.ReactNode}) {
   useEffect(()=>{
     if(path?.startsWith("/admin"))return;
     const handleScroll=()=>setCompact(window.scrollY>140);
-    const form=document.getElementById("contact");
+    const form=document.querySelector("#contact, .coffee-bar, .film-grid");
+    if(!form)setContactVisible(false);
     const observer=new IntersectionObserver(([e])=>setContactVisible(e.isIntersecting));
     if(form)observer.observe(form);
     handleScroll();
@@ -51,7 +52,8 @@ export default function Shell({children}:{children:React.ReactNode}) {
     <footer className="wrap foot">
       <div className="foot-main">
         <div><Logo/><p>Independent digital studio<br/>New Delhi, India</p></div>
-        <div><strong>Studio</strong>{nav.map(([name,url])=><a key={url} href={url}>{name}</a>)}<a href="/motion/">Motion reel</a></div>
+        <div><strong>Studio</strong>{nav.map(([name,url])=><a key={url} href={url}>{name}</a>)}<a href="/motion/">Motion reel</a>
+          <button type="button" className="foot-guide" id="foot-guide" aria-haspopup="dialog" onClick={()=>setChat(true)}>Ask the studio</button></div>
         <div><strong>Follow Webby</strong>
           <a href={social.Instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight/></a>
           <a href={social.YouTube} target="_blank" rel="noopener noreferrer">YouTube <ArrowUpRight/></a>
@@ -67,6 +69,6 @@ export default function Shell({children}:{children:React.ReactNode}) {
     <button className={"chat-open"+(compact?" compact-guide":"")+(contactVisible?" at-form":"")} ref={openGuide} aria-label="Ask Webby" aria-haspopup="dialog" aria-expanded={chat} onClick={()=>{setMenu(false);setChat(true);}}>
       <MessageCircle size={21}/><span>Ask Webby</span>
     </button>
-    {chat&&<Chat close={()=>{setChat(false);if(contactVisible)document.getElementById("ask-inline")?.focus({preventScroll:true});else openGuide.current?.focus({preventScroll:true});}}/>}
+    {chat&&<Chat close={()=>{setChat(false);if(contactVisible)(document.getElementById("ask-inline")||document.getElementById("foot-guide"))?.focus({preventScroll:true});else openGuide.current?.focus({preventScroll:true});}}/>}
   </>;
 }
