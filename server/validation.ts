@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {services, currencies, stages, channels, fileTypes, fileLimit, isLink, type Upload} from "../src/data/brief";
+import {services, sources, currencies, stages, channels, fileTypes, fileLimit, isLink, type Upload} from "../src/data/brief";
 
 const line = (n:number) => z.string().trim().max(n).regex(/^[^\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]*$/);
 const multiline = (n:number) => z.string().trim().max(n).regex(/^[^\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]*$/);
@@ -17,7 +17,7 @@ export const submission = z.strictObject({
   business:line(140), services:z.array(z.enum(services)).min(1).max(services.length).refine(v=>new Set(v).size===v.length),
   budget:line(55),currency:z.enum(currencies),deadline:date,link:line(1024).refine(v=>!v||isLink(v)),
   message:multiline(3600).min(10),timezone:line(90),
-  source:z.enum(["Website","Studio guide","Free demo","Motion","Ember"]),
+  source:z.enum(sources),
   company:line(100),consent:z.literal(true),
   requestId:z.string().regex(/^\d{13}-[a-f0-9-]{36}$/),
   file:upload.optional(),

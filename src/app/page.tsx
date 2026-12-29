@@ -1,6 +1,7 @@
 import {ArrowUpRight,ArrowDown,Plus,ArrowRight,Play,Check} from "lucide-react";
 import {siteConfig as site,contact,social} from "@/data/site";
 import {capabilities,questions,people} from "@/data/studio";
+import {films} from "@/data/films";
 import {projects} from "@/data/projects";
 import BriefForm from "@/components/BriefForm";
 import type { Metadata } from "next";
@@ -94,6 +95,20 @@ export default function Home(){
    <div className="fold" aria-hidden="true"><img width="1400" height="933" fetchPriority="high" src="/fold.webp" srcSet="/fold-s.webp 640w, /fold.webp 1400w" sizes="(max-width:740px) 90vw, 46vw" alt=""/></div>
   </section>
   <Work/>
+  <section id="demos" className="wrap demo-band">
+    <div className="work-line">
+      <h2>Try it <em>yourself.</em></h2>
+      <p>Three studio demos. No sign-in needed.</p>
+    </div>
+    <div className="demo-links">
+      {films.map(f=><a key={f.id} href={f.route}>
+        <div><img src={f.image} alt="" loading="lazy" width="820" height="598"/></div>
+        <p>{f.category}</p>
+        <h3>{f.brand}</h3>
+        <span className="inline-link">{f.cta} <ArrowRight size={17}/></span>
+      </a>)}
+    </div>
+  </section>
   <section className="wrap band two-col" id="services">
     <div><p className="kicker"><span className="live-dot"/>Services</p><h2>What we <br/><em>make.</em></h2></div>
     <div className="accordion">{capabilities.map(({name,copy,items},i)=><details key={name} id={"service-"+i} name="services" open={i===0}>

@@ -3,6 +3,7 @@ export const services = [
   "Reels & motion", "3D & Web3", "SEO & support", "Something else"
 ] as const;
 export type Service = typeof services[number];
+export const sources = ["Website","Studio guide","Free demo","Motion","Ember","Pineform","Second Bell"] as const;
 export const currencies = ["INR","USD","EUR","GBP","CAD","AUD","AED","SGD","NZD","Other"] as const;
 export const stages = ["New", "Replied", "Discovery", "Quoted", "Won", "Delivered", "Closed", "Spam"] as const;
 export const channels = ["Email", "WhatsApp", "Phone"] as const;
@@ -22,7 +23,7 @@ export type Brief = {
   link:string;
   message:string;
   timezone:string;
-  source:"Website"|"Studio guide"|"Free demo"|"Motion"|"Ember";
+  source:typeof sources[number];
   consent:boolean;
   company:string;
 };

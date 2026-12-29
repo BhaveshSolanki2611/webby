@@ -14,9 +14,9 @@ export default function Shell({children}:{children:React.ReactNode}) {
   const [chat,setChat]=useState(false);
   const [compact,setCompact]=useState(false),[contactVisible,setContactVisible]=useState(false);
   useEffect(()=>{
-    if(path?.startsWith("/admin"))return;
+    if(path?.startsWith("/admin")||path==="/reel"||path==="/reel/")return;
     const handleScroll=()=>setCompact(window.scrollY>140);
-    const form=document.querySelector("#contact, .coffee-bar, .film-grid");
+    const form=document.querySelector("#contact, .case-page, .film-grid");
     if(!form)setContactVisible(false);
     const observer=new IntersectionObserver(([e])=>setContactVisible(e.isIntersecting));
     if(form)observer.observe(form);
@@ -32,7 +32,7 @@ export default function Shell({children}:{children:React.ReactNode}) {
     document.addEventListener("keydown",escape);
     return ()=>document.removeEventListener("keydown",escape);
   },[menu]);
-  if(path?.startsWith("/admin"))return children;
+  if(path?.startsWith("/admin")||path==="/reel"||path==="/reel/")return children;
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <header className="mast" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setMenu(false);}}>

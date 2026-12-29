@@ -22,6 +22,8 @@ export default function BriefForm(){
    if(mode==="demo")edit({source:"Free demo",services:["Website"]});
    if(mode==="motion")edit({source:"Motion",services:["Reels & motion"]});
    if(mode==="ember")edit({source:"Ember",services:["Store & bookings"]});
+   if(mode==="flow")edit({source:"Pineform",services:["Web app"]});
+   if(mode==="test")edit({source:"Second Bell",services:["Web app"]});
    if(mode==="guide")edit({source:"Studio guide"});
    const fromGuide=(e:Event)=>{
      const service=(e as CustomEvent<Service>).detail;
@@ -74,6 +76,12 @@ export default function BriefForm(){
      setError("We couldn’t confirm delivery. Your brief is still here. Retry or copy it into an email.");
    }finally{setBusy(false);}
  };
+ const examples:Partial<Record<Brief["source"],string>>={
+   Pineform:"We make furniture. We need to track each deposit and know which jobs can go to production.",
+   "Second Bell":"We run practice exams. We need a student dashboard with test history and reliable scores.",
+   Motion:"We need a 20-second product film for Instagram. It should show how a customer books a visit.",
+   "Free demo":"We run a salon. We’d like to see a preview of a booking page for mobile visitors."
+ };
  const fallback=[brief.source==="Free demo"?"Free website demo":"Project enquiry",brief.name,brief.business,brief.services.join(", "),brief.message,brief.link,brief.budget&&brief.currency+" "+brief.budget,brief.deadline,brief.preferred,brief.phone,brief.email,brief.timezone].filter(Boolean).join("\n");
  if(ref)return <div className="brief-card receipt" role="status">
    <CheckCircle2 size={46}/><h3 tabIndex={-1} ref={title}>Brief received.</h3><p>Save this reference for your conversation with the studio.</p><strong>{ref}</strong>
@@ -91,7 +99,7 @@ export default function BriefForm(){
            {tags.includes(name)&&<Check size={15}/>}{name}</button>)}</div>
        </fieldset>
        <label>Tell us about your idea
-         <textarea rows={4} name="message" value={brief.message} required minLength={10} maxLength={3600} placeholder="We run a café. We’d like customers to order ahead and choose a pickup time." onChange={e=>edit({message:e.target.value})}/>
+         <textarea rows={4} name="message" value={brief.message} required minLength={10} maxLength={3600} placeholder={examples[brief.source]??"We run a café. We’d like customers to order ahead and choose a pickup time."} onChange={e=>edit({message:e.target.value})}/>
        </label>
        <div className="form-two">
          <label>Budget <span>Optional</span><span className="budget-input">
