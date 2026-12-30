@@ -122,6 +122,13 @@ details summary>svg{transition:transform .2s ease}
 details[open]>summary>svg:last-child{transform:rotate(45deg)}
 .demo-band{border-top:1px solid var(--line);padding-block:16px calc(var(--space)*.72)}
 .demo-band .work-line p{color:var(--soft)}
+.visit-link{margin-top:clamp(27px,3.2vw,50px);padding-block:23px;display:flex;gap:clamp(16px,2.3vw,33px);align-items:center;border-top:1px solid var(--line)}
+.visit-link .visit-mini{width:124px;aspect-ratio:1.4;background:#eed9cf url("/media/appointment-mini.webp") 0 12%/202% auto no-repeat;border-radius:14px;flex:none}
+.visit-link p{font-size:14px;color:var(--soft);margin-bottom:6px}
+.visit-link h3{font-size:clamp(23px,2.1vw,34px);line-height:1.14;text-wrap:balance}
+.visit-link span{margin-left:auto;white-space:nowrap;color:var(--blue)}
+.visit-link:hover span,.visit-link:focus-visible span{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:740px){.visit-link{display:grid;grid-template-columns:minmax(0,1fr);padding:0;border:none;gap:0;margin-top:34px}.visit-link .visit-mini{width:100%;aspect-ratio:820/598;max-height:360px;background-size:202% auto;border-radius:var(--round)}.visit-link p{margin-top:14px}.visit-link h3{font-size:29px}.visit-link span{margin:9px 0 0}}
 .demo-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(17px,2vw,32px)}
 @media(min-width:741px) and (max-width:1099px){.demo-links{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
 .demo-links a>div{border-radius:var(--round);overflow:hidden;background:#edece7}

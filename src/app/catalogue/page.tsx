@@ -17,7 +17,7 @@ export default function CatalogueDemo(){
     </div>
     <div className="seed-head">
       <h1 id="seed-title">The seed <em>catalogue.</em></h1>
-      <p>Three brands share one editor. Choose a pack and preview the enquiry that goes to its sales team.</p>
+      <p>Three brands share one editor. Choose a pack and preview a message for the right sales team.</p>
     </div>
     <Catalogue/>
     <div className="seed-close">

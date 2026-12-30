@@ -45,6 +45,10 @@ There is a single operator session, with a two-hour maximum. A fresh login inval
 3. Record agreed quotes separately from confirmed receipts. Amounts are cumulative for one enquiry in its selected currency. Pending quotes include the Quoted stage. The balance total adds positive quote amounts left after recorded payments on Won and Delivered work. Follow-up dates on delivered projects can still flag an unpaid balance. The receipts total includes closed projects and excludes spam. Totals cover loaded records regardless of search filters. A payment needs a date and brief internal reference. No bank sync, exchange rates or automated outreach.
 4. CSV includes only visible records and contains personal information. Keep it private. It does not include attachments. Review retention on closure. Erasure requires the matching reference and removes the live record and its attached file. Handle private backups separately.
 
+## Appointment demo
+
+Use `/appointment/` with an optional `?for=salon`, `?for=dental`, `?for=cafe` or `?for=gym`. These are fictional examples. The date window starts tomorrow in India at the time the page loads. Each business has its own draft. English and Hindi share the same selection. Unavailable slots require another selection. A request becomes a simulated appointment only after staff confirmation or customer acceptance of an alternative time. No visitor details, appointment data, messages or payments leave the demo. Choosing “Plan my booking page” opens an empty project brief.
+
 ## Release checks
 
 Confirm the homepage, legacy booking redirect, mobile menu, bilingual demo, guide, media playback and captions. Submit a synthetic enquiry, verify its reference from the authenticated desk, test editing, download only the synthetic file, then erase that record and sign out. Never use a public load generator. Review free-plan usage before major promotions. A static front end reduces work per visit, while video delivery, function requests and storage still have limits.

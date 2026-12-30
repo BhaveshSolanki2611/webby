@@ -98,7 +98,7 @@ export default function Home(){
   <section id="demos" className="wrap demo-band">
     <div className="work-line">
       <h2>Try it <em>yourself.</em></h2>
-      <p>Four studio demos. No sign-in needed.</p>
+      <p>Five studio demos. No sign-in needed.</p>
     </div>
     <div className="demo-links">
       {films.map(f=><a key={f.id} href={f.route}>
@@ -114,6 +114,11 @@ export default function Home(){
         <span className="inline-link">Try the catalogue <ArrowRight size={17}/></span>
       </a>
     </div>
+    <a href="/appointment/" className="visit-link">
+      <div className="visit-mini" aria-hidden="true"/>
+      <div><p>Salons · Dental clinics · Cafés · Gyms</p><h3>From request to confirmed visit</h3></div>
+      <span className="inline-link">Try the front desk <ArrowRight size={17}/></span>
+    </a>
   </section>
   <section className="wrap band two-col" id="services">
     <div><p className="kicker"><span className="live-dot"/>Services</p><h2>What we <br/><em>make.</em></h2></div>
