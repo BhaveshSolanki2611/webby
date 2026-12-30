@@ -24,6 +24,7 @@ export default function BriefForm(){
    if(mode==="motion")edit({source:"Motion",services:["Reels & motion"]});
    if(mode==="ember")edit({source:"Ember",services:["Store & bookings"]});
    if(mode==="flow")edit({source:"Pineform",services:["Web app"]});
+   if(mode==="catalogue")edit({source:"Seedhouse",services:["Website"]});
    if(mode==="test")edit({source:"Second Bell",services:["Web app"]});
    if(mode==="guide")edit({source:"Studio guide"});
    const fromGuide=(e:Event)=>{
@@ -78,6 +79,7 @@ export default function BriefForm(){
    }finally{setBusy(false);}
  };
  const examples:Partial<Record<Brief["source"],string>>={
+   Seedhouse:"We sell through dealers. Each brand needs its own enquiries and our team needs to edit products.",
    Pineform:"We make furniture. We need to track each deposit and know which jobs can go to production.",
    "Second Bell":"We run practice exams. We need a student dashboard with test history and reliable scores.",
    Motion:"We need a 20-second product film for Instagram. It should show how a customer books a visit.",

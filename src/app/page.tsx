@@ -98,7 +98,7 @@ export default function Home(){
   <section id="demos" className="wrap demo-band">
     <div className="work-line">
       <h2>Try it <em>yourself.</em></h2>
-      <p>Three studio demos. No sign-in needed.</p>
+      <p>Four studio demos. No sign-in needed.</p>
     </div>
     <div className="demo-links">
       {films.map(f=><a key={f.id} href={f.route}>
@@ -107,6 +107,12 @@ export default function Home(){
         <h3>{f.brand}</h3>
         <span className="inline-link">{f.cta} <ArrowRight size={17}/></span>
       </a>)}
+      <a href="/catalogue/">
+        <div className="seed-cover"><img src="/media/seed-stock-s.webp" alt="" loading="lazy" width="1200" height="400"/></div>
+        <p>Agriculture &amp; distribution</p>
+        <h3>Seedhouse</h3>
+        <span className="inline-link">Try the catalogue <ArrowRight size={17}/></span>
+      </a>
     </div>
   </section>
   <section className="wrap band two-col" id="services">

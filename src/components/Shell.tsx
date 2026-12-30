@@ -16,7 +16,7 @@ export default function Shell({children}:{children:React.ReactNode}) {
   useEffect(()=>{
     if(path?.startsWith("/admin")||path==="/reel"||path==="/reel/")return;
     const handleScroll=()=>setCompact(window.scrollY>140);
-    const form=document.querySelector("#contact, .case-page, .film-grid");
+    const form=document.querySelector("#contact, .case-page, .film-grid, .seed-shop");
     if(!form)setContactVisible(false);
     const observer=new IntersectionObserver(([e])=>setContactVisible(e.isIntersecting));
     if(form)observer.observe(form);
