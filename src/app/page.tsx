@@ -2,7 +2,7 @@ import {ArrowUpRight,ArrowDown,Plus,ArrowRight,Play,Check} from "lucide-react";
 import {siteConfig as site,contact,social} from "@/data/site";
 import {capabilities,questions,people} from "@/data/studio";
 import {films} from "@/data/films";
-import {projects} from "@/data/projects";
+import {projects,analystTitle} from "@/data/projects";
 import BriefForm from "@/components/BriefForm";
 import type { Metadata } from "next";
 
@@ -12,7 +12,7 @@ const showcases=[
   {id:"ember",name:"Ember Coffee",type:"Ordering experience · Motion",note:"Studio concept",url:"/ember/",image:"ember",alt:"Two Ember cups in afternoon sunlight"},
   {id:"digital-twin",name:"Digital Twin",type:"Interactive 3D · Engineering",note:"Founder project",image:"twin",alt:"A silver impeller rendered against bright orange"},
   {id:"ask-my-pdf",name:"PDF Support Copilot",type:"Document search · AI",note:"Founder project"},
-  {id:"gs-portfolio",name:"Gracy Singh",type:"Portfolio · Web design",note:"Client project"}
+  {id:"analyst-portfolio",name:analystTitle,type:"Web design · Development",note:"Client project"}
 ];
 const more = [
   ["Robotronix","Product site","robotronix"],["Credit Card Advisor","Recommendation app","credit-card-rec"],
@@ -28,9 +28,9 @@ function ProjectArt({id}:{id:string}){
     </div></div>
     <div className="excerpt"><span><Check size={15}/> Source found</span>Page 12&nbsp; ↗</div>
   </div>;
-  return <div className="gracy-art" aria-hidden="true">
-    <div className="gracy-type">Gracy <em>Singh</em><small>Data analyst</small></div>
-    <div className="gracy-chart">{[19,24,27,32,39,55,68,80,87,71,59,44,36,40,46,55,82,99,96,84,64,51,46,43,51,65,82,103,115].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div>
+  return <div className="analyst-art" aria-hidden="true">
+    <div className="analyst-type"><small>Portfolio</small> Data <em>Analyst</em></div>
+    <div className="analyst-chart">{[19,24,27,32,39,55,68,80,87,71,59,44,36,40,46,55,82,99,96,84,64,51,46,43,51,65,82,103,115].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div>
   </div>;
 }
 function Work(){

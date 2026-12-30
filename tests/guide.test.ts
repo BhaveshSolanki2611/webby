@@ -7,7 +7,7 @@ test("Questions route to relevant, public sources",()=>{
   ["Can you build an AI chatbot?","service-3"],["Do you make reels?","service-4"],["Do you do bookings?","service-1"],["Who owns the code?","ownership"],
   ["What's the cost?","pricing"],["Website kitne paise ki hai","pricing"],["Can we meet outside India?","worldwide"],["How do I contact a human?","contact"],
   ["Who are the founders?","team"],["Where do I attach a PDF?","brief"],["How is my data stored?","privacy"],["Can you fix my existing site?","existing"],
-  ["Show me your portfolio","work"],["Can I get a custom CRM dashboard?","service-2"],["What about hosting and domains?","service-6"],["What is your instagram handle?","social"]
+  ["Portfolio Data Analyst","work"],["Show me your portfolio","work"],["Can I get a custom CRM dashboard?","service-2"],["What about hosting and domains?","service-6"],["What is your instagram handle?","social"]
  ]) assert.equal(retrieve(q)[0]?.id,id,q);
 });
 test("Unsupported claims and private requests hand off",async()=>{

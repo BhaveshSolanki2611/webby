@@ -1,6 +1,7 @@
 import {capabilities, questions} from "../data/studio";
 import {services,type Service} from "../data/brief";
 import {contact} from "../data/site";
+import {analystTitle} from "../data/projects";
 
 export type Fact={id:string;title:string;link:string;body:string;keys:string;service?:Service};
 export type Answer={sources:Fact[]; text:string; device:boolean; service?:Service};
@@ -27,7 +28,7 @@ export const knowledge:Fact[]=[
  ...questions.map((q,i)=>({id:q.id,title:q.q,link:"/#"+q.id,body:q.a,keys:qaTags[i],service:i===1||i===5?services[0]:undefined})),
  ...capabilities.map((c,i)=>({id:"service-"+i,title:c.name,link:"/#service-"+i,body:c.copy+" "+c.items+".",keys:tagServices[i],service:services[picks[i]]})),
  {id:"list",title:"Services",link:"/#services",keys:"services capabilities offerings provide offer specialities do youdo build whatmake",body:"Webby designs websites, stores and booking flows. We also build dashboards, AI tools and 3D experiences, produce short films and help with hosting, support and SEO."},
- {id:"work",title:"Selected work",link:"/#work",keys:"portfolio live projects example client previous case study proof work samples showcase gracy copilot twin",body:"Open the Ember pickup demo, try Digital Twin or PDF Support Copilot, or visit Gracy Singh’s portfolio. The portfolio is a client project. The other three demonstrate our studio and founder’s work."},
+ {id:"work",title:"Selected work",link:"/#work",keys:"portfolio live projects example client previous case study proof work samples showcase data analyst copilot twin",body:`Explore ${analystTitle}, a client website. You can also try the Ember pickup demo and two founder projects, Digital Twin and PDF Support Copilot.`},
  {id:"ember",title:"Ember Coffee",link:"/ember/",keys:"ember coffee café cafe pickup cafe tea restaurant",body:"Try Ember, our café prototype. Choose the number of coffees and a pickup time, send a request, then see what the café confirms. The demo places no real orders.",service:services[1]},
  {id:"pineform",title:"Pineform Works",link:"/workshop/",keys:"workshop pineform manufacturing factory production crew workorder advance release work order sales approval",body:"Try our workshop demo. Accounts records a sample advance before the manager can release the work order. The roles and money are simulated.",service:services[2]},
  {id:"second-bell",title:"Second Bell",link:"/exam/",keys:"exam education teaching online student school coaching test quiz retry connection score lms classroom second bell",body:"Try the Second Bell practice test. After a simulated connection loss, retry the same attempt to retrieve your original score. Refreshing clears your result.",service:services[2]},

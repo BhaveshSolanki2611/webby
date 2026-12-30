@@ -3,7 +3,7 @@
  * Descriptions are reframed around the business capability each project proves.
  * `liveUrl` points at the actual deployed app; `repoUrl` at the source.
  *
- * Honesty note: only the Analyst Portfolio is third-party client work. The rest
+ * Honesty note: only Portfolio Data Analyst is third-party client work. The rest
  * are real products/apps the founder designed & shipped — presented as proof of
  * capability, not as paid client engagements.
  */
@@ -29,10 +29,11 @@ export interface Project {
   accent: [string, string];
 }
 
+export const analystTitle = "Portfolio Data Analyst";
 export const projects: Project[] = [
   {
-    id: "gs-portfolio",
-    title: "Analyst Portfolio",
+    id: "analyst-portfolio",
+    title: analystTitle,
     description:
       "A polished personal-brand website for a data analyst, built to turn credentials into consulting leads. Animated, 3D-accented, and fully responsive.",
     tags: ["Next.js 14", "Three.js", "Framer Motion", "Tailwind"],
