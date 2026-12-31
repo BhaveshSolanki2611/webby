@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Webby",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://webby-websites.netlify.app",
   title: "Webby — Web design, development, AI & motion studio",
-  description: "An independent digital studio in New Delhi. We design websites, build web apps and AI tools, and make short films that show your product in action.",
+  description: "An independent digital studio serving clients worldwide from New Delhi. Explore working examples of booking websites, web apps, AI tools and product films.",
   contact: {
     emailOfficial: "webbymanagementofficial@gmail.com",
     phone: "+91 88003 59387",

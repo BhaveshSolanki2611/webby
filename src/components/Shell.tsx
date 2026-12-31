@@ -14,6 +14,18 @@ export default function Shell({children}:{children:React.ReactNode}) {
   const [chat,setChat]=useState(false);
   const [compact,setCompact]=useState(false),[contactVisible,setContactVisible]=useState(false);
   useEffect(()=>{
+    // A proof link can land directly on a closed FAQ or service panel.
+    function reveal(){
+      const node=document.getElementById(window.location.hash.slice(1));
+      if(node instanceof HTMLDetailsElement&&!node.open){
+        node.open=true;
+        requestAnimationFrame(()=>node.scrollIntoView({block:"start"}));
+      }
+    }
+    reveal();window.addEventListener("hashchange",reveal);
+    return ()=>window.removeEventListener("hashchange",reveal);
+  },[path]);
+  useEffect(()=>{
     if(path?.startsWith("/admin")||path==="/reel"||path==="/reel/")return;
     const handleScroll=()=>setCompact(window.scrollY>140);
     const form=document.querySelector("#contact, .case-page, .film-grid, .seed-shop, .appt");

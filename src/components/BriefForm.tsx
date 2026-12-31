@@ -1,7 +1,8 @@
 "use client";
 import { useState,useRef,useEffect, type FormEvent } from "react";
 import {ArrowLeft,ArrowRight,ArrowUpRight,Check,CheckCircle2,Paperclip,X} from "lucide-react";
-import {services,channels,currencies,emptyBrief,fileTypes,fileLimit,isLink,type Brief,type Service,type Upload} from "@/data/brief";
+import {services,channels,currencies,startingCurrency,emptyBrief,fileTypes,fileLimit,isLink,type Brief,type Service,type Upload} from "@/data/brief";
+import {projectStarter} from "@/lib/project-starter";
 import {contact} from "@/data/site";
 
 function serialise(file:File):Promise<Upload> {
@@ -19,7 +20,9 @@ export default function BriefForm(){
  const id=useRef(""),title=useRef<HTMLHeadingElement>(null),upload=useRef<HTMLInputElement>(null);
  const edit=(patch:Partial<Brief>)=>{setBrief(prev=>({...prev,...patch}));setError("");id.current="";};
  useEffect(()=>{
-   const mode=new URLSearchParams(location.search).get("brief");
+   const params=new URLSearchParams(location.search);
+   const mode=params.get("brief");
+   edit({currency:startingCurrency(navigator.language)});
    if(mode==="demo")edit({source:"Free demo",services:["Website"]});
    if(mode==="motion")edit({source:"Motion",services:["Reels & motion"]});
    if(mode==="ember")edit({source:"Ember",services:["Store & bookings"]});
@@ -27,11 +30,18 @@ export default function BriefForm(){
    if(mode==="visit")edit({source:"Front desk",services:["Store & bookings"]});
    if(mode==="catalogue")edit({source:"Seedhouse",services:["Website"]});
    if(mode==="test")edit({source:"Second Bell",services:["Web app"]});
-   if(mode==="guide")edit({source:"Studio guide"});
+   if(mode==="guide"){
+     const key=params.get("service");
+     const selection=key&&/^[0-7]$/.test(key)?services[Number(key)]:undefined;
+     const draft=params.get("outline")==="1"?projectStarter(selection,params.get("example")||undefined):"";
+     edit({source:"Studio guide",services:selection?[selection]:[],message:draft});
+   }
    const fromGuide=(e:Event)=>{
-     const service=(e as CustomEvent<Service>).detail;
-     setBrief(prev=>({...prev,source:"Studio guide",services:service&&services.includes(service)&&!prev.services.includes(service)?[...prev.services,service]:prev.services}));
-     setStage(1);setRef("");id.current="";
+     const {service,subject,outline}=(e as CustomEvent<{service?:Service;subject?:string;outline:boolean}>).detail||{};
+     setBrief(prev=>({...prev,source:"Studio guide",
+       message:prev.message||(outline?projectStarter(service,subject):""),
+       services:service&&services.includes(service)&&!prev.services.includes(service)?[...prev.services,service]:prev.services}));
+     setStage(1);setRef("");setError("");id.current="";
    };
    window.addEventListener("webby:brief",fromGuide);
    return ()=>window.removeEventListener("webby:brief",fromGuide);
@@ -41,6 +51,10 @@ export default function BriefForm(){
    requestAnimationFrame(()=>{title.current?.focus({preventScroll:true});title.current?.scrollIntoView({block:"center"});});
  }
  const tags=brief.services;
+ const useZone=()=>{
+   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+   if(zone&&!brief.timezone)edit({timezone:zone.replaceAll("_"," ")});
+ };
  const phoneRequired=brief.preferred!=="Email";
  const setUpload=(item:File|null)=>{
    setError("");setFile(null);id.current="";
@@ -73,7 +87,7 @@ export default function BriefForm(){
      if(res.status===429){setError("Please wait a minute before retrying, or use WhatsApp or email.");return;}
      const result=await res.json();
      if(!res.ok||!result.ok||!result.ref){setError(result.error||"Delivery unconfirmed. Retry or use the email link.");return;}
-     setCopied(false);setRef(result.ref);setFile(null);setBrief(emptyBrief());id.current="";
+     setCopied(false);setRef(result.ref);setFile(null);setBrief({...emptyBrief(),currency:startingCurrency(navigator.language)});id.current="";
      requestAnimationFrame(()=>{title.current?.focus();});
    }catch{
      setError("We couldn’t confirm delivery. Your brief is still here. Retry or copy it into an email.");
@@ -113,7 +127,7 @@ export default function BriefForm(){
        <div className="form-two">
          <label>Budget <span>Optional</span><span className="budget-input">
            <select aria-label="Budget currency" value={brief.currency} onChange={e=>edit({currency:e.target.value as Brief["currency"]})}>{currencies.map(s=><option key={s}>{s}</option>)}</select>
-           <input name="budget" maxLength={55} value={brief.budget} onChange={e=>edit({budget:e.target.value})} placeholder="Flexible"/></span>
+           <input name="budget" maxLength={55} value={brief.budget} onChange={e=>edit({budget:e.target.value})} placeholder={brief.currency==="Other"?"Code and amount":"Flexible"}/></span>
          </label>
          <label>Target date <span>Optional</span><input type="date" name="deadline" value={brief.deadline} onChange={e=>edit({deadline:e.target.value})}/></label>
        </div>
@@ -144,9 +158,10 @@ export default function BriefForm(){
        </div></fieldset>
        <div className="form-two">
          <label>Email {phoneRequired&&<span>Optional</span>}<input type="email" required={!phoneRequired} name="email" autoComplete="email" maxLength={254} value={brief.email} placeholder="you@company.com" onChange={e=>edit({email:e.target.value})}/></label>
-         <label>{brief.preferred==="WhatsApp"?"WhatsApp number":"Phone"} {!phoneRequired&&<span>Optional</span>}<input type="tel" required={phoneRequired} name="phone" placeholder="+91 …" autoComplete="tel" value={brief.phone} maxLength={26} onChange={e=>edit({phone:e.target.value})}/></label>
+         <label>{brief.preferred==="WhatsApp"?"WhatsApp number":"Phone"} {!phoneRequired&&<span>Optional</span>}<input type="tel" required={phoneRequired} name="phone" placeholder="Include country code" autoComplete="tel" value={brief.phone} maxLength={26} onChange={e=>edit({phone:e.target.value})}/></label>
        </div>
-       <label>Time zone and best time to call <span>Optional</span><input value={brief.timezone} maxLength={90} placeholder="For example, weekdays after 2 pm IST" onChange={e=>edit({timezone:e.target.value})}/></label>
+       <label>Time zone and best time to call <span>Optional</span><input value={brief.timezone} maxLength={90} placeholder="e.g. London, weekdays after 2 pm" onChange={e=>edit({timezone:e.target.value})}/></label>
+       {!brief.timezone&&<button type="button" onClick={useZone} className="use-zone">Use my device’s time zone</button>}
        <label className="agree"><input type="checkbox" required checked={brief.consent} onChange={e=>edit({consent:e.target.checked})}/><span>Webby may store this brief and contact me about this project. <a href="/privacy/" target="_blank" rel="noreferrer">Privacy policy</a></span></label>
      </div>}
      {error&&<div className="form-warning" role="alert">{error}

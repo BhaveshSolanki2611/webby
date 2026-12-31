@@ -4,7 +4,7 @@ import {randomBytes,randomUUID} from "node:crypto";
 import {handle} from "../server/http";
 import {sha256,vault} from "../server/store";
 import {sqlite} from "../scripts/sqlite";
-import {emptyBrief,emptyEditing,type Submission} from "../src/data/brief";
+import {emptyBrief,emptyEditing,type Submission,currencies} from "../src/data/brief";
 import {readFileSync} from "node:fs";
 
 function create(){
@@ -96,4 +96,54 @@ test("Paged records, empty storage and authenticated encryption",async()=>{
   await assert.rejects(vault(storage,env.WEBBY_KEY).read("copied"));
   env.WEBBY_KEY="";
   assert.equal((await send("contact",brief())).status,503);
+});
+
+test("An isolated burst of international enquiries and retries is recoverable across desk pages",async()=>{
+ const {send,brief,auth,db}=create();
+ try{
+  const stamp=Date.now();
+  const inputs=Array.from({length:200},(_,i)=>({...brief(),requestId:stamp+"-"+randomUUID(),
+    budget:String(i+1),currency:currencies[i%currencies.length],timezone:"Europe/London"}));
+  const post=async (data:Submission)=>{
+    const reply=await send("contact",data);
+    assert.equal(reply.status,200);return (await reply.json()).ref;
+  };
+  const responses=await Promise.all([...inputs,...inputs.slice(0,50)].map(post));
+  const receipts=responses.slice(0,200);
+  assert.equal(new Set(receipts).size,200);
+  assert.deepEqual(responses.slice(200),receipts.slice(0,50));
+  const session=await auth(),seen=new Set<string>();
+  let cursor:string|undefined,other;
+  do{
+    const page=await (await send("desk",{action:"list",cursor},session)).json();
+    assert.equal(page.entries.length,25);
+    for(const row of page.entries){
+      assert.ok(!seen.has(row.ref));seen.add(row.ref);
+      const i=Number(row.budget)-1;
+      assert.equal(receipts[i],row.ref);assert.equal(row.budgetCurrency,inputs[i].currency);
+      assert.equal(row.timezone,inputs[i].timezone);
+      if(row.currency==="Other")other=row;
+    }
+    cursor=page.cursor;
+  }while(cursor);
+  assert.equal(seen.size,200);assert.ok(other);
+  const save={action:"save",id:other.id,rev:other.rev};
+  for(const [currency,status] of [["Other",422],["EUR",200]] as const){
+   assert.equal((await send("desk",{...save,edit:{...emptyEditing,quote:800,currency}},session)).status,status);
+  }
+ }finally{db.close()}
+});
+test("The live inbox window stays bounded on unsorted blob pages with duplicates",async()=>{
+ const {newestKeys}=await import("../server/netlify");
+ const values=Array.from({length:2031},(_,i)=>"1760000000000-"+((i*17)%2031).toString(16).padStart(32,"0"));
+ const all=values.slice().sort().reverse();
+ for(const before of [undefined,all[51],all.at(-2)]){
+   const ids:string[]=[];
+   for(let i=0;i<values.length;i+=73){
+     const page=values.slice(i,i+73).map(id=>({key:"brief/"+id}));
+     newestKeys(ids,[...page,page[0],{key:"brief/bad"}],before);
+     assert.ok(ids.length<=26);
+   }
+   assert.deepEqual(ids,all.filter(n=>!before||n<before).slice(0,26));
+ }
 });

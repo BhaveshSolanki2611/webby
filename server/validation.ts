@@ -35,7 +35,8 @@ export const adminAction = z.discriminatedUnion("action",[
       stage:z.enum(stages),note:multiline(4000),nextDate:date,
       owner:z.enum(["Unassigned","Bhavesh","Arjun"]),quote:money,received:money,
       receivedOn:date,receiptNote:line(160),currency:z.enum(currencies)
-    }).refine(e=>e.received===0 || (!!e.receivedOn && e.receiptNote.length>=3 && e.receivedOn<=new Date(Date.now()+14*3600000).toISOString().slice(0,10)))
+    }).refine(e=>e.currency!=="Other" || (!e.quote&&!e.received),"Choose a deal currency before recording any amount.")
+      .refine(e=>e.received===0 || (!!e.receivedOn && e.receiptNote.length>=3 && e.receivedOn<=new Date(Date.now()+14*3600000).toISOString().slice(0,10)))
   })
 ]);
 

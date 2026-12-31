@@ -11,10 +11,12 @@ export const questions=[
   {id:"pricing",q:"How much will my project cost?",a:"We quote for the pages, features, content and integrations you need. Share a rough budget if you have one. We’ll agree on scope, cost and payment milestones in writing before paid work starts."},
   {id:"demo",q:"What’s included in a free website demo?",a:"After a discovery call, we can build a working preview of a key page or customer flow. We’ll walk you through it before you decide whether to commission the full site. The demo is free and carries no obligation."},
   {id:"timeline",q:"How long does a build take?",a:"A website demo typically takes about a week after the discovery call. A full build depends on design, content and integrations. We’ll confirm the timeline after reviewing your brief and our availability."},
-  {id:"worldwide",q:"Can we work together from another country?",a:"Yes. We’re based in New Delhi and work remotely with teams worldwide. Add your time zone and preferred contact method to the brief so we can plan a call."},
+  {id:"worldwide",q:"Can we work together from another country?",a:"Yes. We’re based in New Delhi and work remotely with teams worldwide. Tell us your time zone and how you’d like to be contacted. We can agree on a call time or start by email."},
   {id:"ownership",q:"Who owns the finished work?",a:"Once the project is fully paid, the delivered website code and content belong to you. Third-party libraries, assets and services keep their own licences. We’ll plan the handover with you."},
   {id:"existing",q:"Can you improve the site I already have?",a:"Yes. Send the public link and tell us where customers get stuck. We can start with a single booking flow, a speed review or a redesign, and agree on ongoing support separately."},
-  {id:"tech",q:"Which tools do you build with?",a:"The team works with React, Next.js, TypeScript, Node.js and PostgreSQL. We choose the stack around the job, including search, AI tools and 3D when they help."}
+  {id:"tech",q:"Which tools do you build with?",a:"The team works with React, Next.js, TypeScript, Node.js and PostgreSQL. We choose the stack around the job, including search, AI tools and 3D when they help."},
+  {id:"currency",q:"Can I give a budget in my currency?",a:"Choose your currency in the project form, or select Other and type the currency code with the amount. A budget is optional. We confirm the billing currency, cost and payment stages in the written quote."},
+  {id:"languages",q:"Can you build a multilingual site?",a:"Tell us the languages you need and who will supply or approve translations. Try the booking and catalogue examples in English and Hindi to see how the same request works in two languages."}
 ];
 export const people=[
   {name:"Bhavesh Solanki",image:"bhavesh",role:"Founder & CTO",intro:"Bhavesh leads product and engineering, from the first prototype to the database and deployment."},

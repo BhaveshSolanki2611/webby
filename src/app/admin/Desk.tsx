@@ -99,6 +99,9 @@ export default function Desk(){
   }
   function save(e:FormEvent){
     e.preventDefault();if(!active||busy)return;
+    if(edit.currency==="Other"&&(edit.received||edit.quote)){
+      setError("Choose a specific deal currency before saving a quote or receipt.");return;
+    }
     void perform(async()=>{
       const r=await request<{entry:Entry}>({action:"save",id:active.id,rev:active.rev,edit});
       setItems(rows=>rows.map(x=>x.id===active.id?r.entry:x));

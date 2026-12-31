@@ -67,7 +67,7 @@ function Contact(){
     <div className="contact-copy">
       <p className="kicker">Get in touch</p>
       <h2>What’s <br/>on your <em>mind?</em></h2>
-      <p>Tell us what you’d like your customers to do. We’ll review your brief and reply with questions or a proposed next step.</p>
+      <p>What should a customer be able to do? Share your goal, time zone and any deadline. We’ll review your brief and suggest a next step.</p>
       <a className="direct" href={"mailto:"+contact.emailOfficial}>{contact.emailOfficial}<ArrowUpRight size={19}/></a>
       <a className="direct" target="_blank" rel="noreferrer" href={contact.whatsapp}>WhatsApp · {contact.phone}<ArrowUpRight size={19}/></a>
       {contact.calLink&&/^[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+$/.test(contact.calLink)&&<a className="direct" href={"https://cal.com/"+contact.calLink}>Schedule a call <ArrowUpRight size={19}/></a>}
@@ -77,16 +77,16 @@ function Contact(){
  </section>;
 }
 const org={"@context":"https://schema.org","@type":"Organization",name:"Webby",url:site.url,description:site.description,logo:site.url+"/icon.svg",email:contact.emailOfficial,telephone:contact.phone,
- address:{"@type":"PostalAddress",addressLocality:"New Delhi",addressCountry:"IN"},sameAs:[social.Instagram,social.YouTube],
+ areaServed:"Worldwide",address:{"@type":"PostalAddress",addressLocality:"New Delhi",addressCountry:"IN"},sameAs:[social.Instagram,social.YouTube],
  founder:people.map(p=>({"@type":"Person",name:p.name,jobTitle:p.role})),knowsAbout:capabilities.map(x=>x.name)};
 export default function Home(){
  return <>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(org).replace(/</g,"\\u003c")}}/>
   <section className="wrap hero" aria-labelledby="hero-heading">
    <div className="hero-text">
-    <p className="kicker"><span className="live-dot"/>Independent digital studio · New Delhi</p>
+    <p className="kicker"><span className="live-dot"/>New Delhi studio · Working worldwide</p>
     <h1 id="hero-heading">Websites, apps<br/>&amp; <em>motion.</em></h1>
-    <p className="intro">We build websites that take bookings, apps that run your business and films that show how it all works.</p>
+    <p className="intro">We build booking websites, business apps and short product films for teams around the world.</p>
     <div className="actions">
       <a className="pill blue" href="#contact">Start a project <ArrowUpRight size={21}/></a>
       <a className="inline-link" href="#work">Explore work <ArrowDown size={18}/></a>
