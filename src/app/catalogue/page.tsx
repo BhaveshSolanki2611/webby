@@ -1,13 +1,11 @@
-import type {Metadata} from "next";
+import {pageMeta} from "@/lib/page-meta";
 import {ArrowLeft,ArrowUpRight} from "lucide-react";
 import Catalogue from "./Catalogue";
 import "./catalogue.css";
 
-export const metadata:Metadata={
-  title:"Seed catalogue · Product and dealer enquiry demo",
-  description:"Explore a three-brand seed catalogue. Change a pack, switch to Hindi and see a product enquiry prepared for the right sales desk.",
-  alternates:{canonical:"/catalogue/"}
-};
+export const metadata=pageMeta("/catalogue/",
+  "Product catalogue and WhatsApp enquiry demo",
+  "Try a bilingual seed catalogue for three brands. Edit a pack, select a quantity and preview the exact WhatsApp enquiry for a dealer or sales team.");
 
 export default function CatalogueDemo(){
   return <section className="wrap seed-case" aria-labelledby="seed-title">
@@ -23,6 +21,7 @@ export default function CatalogueDemo(){
     <div className="seed-close">
       <p>Try editing a pack, then switch brands. Only that brand’s listing changes. All edits stay in this tab until you reload. The product images are AI-generated.</p>
       <a className="pill blue" href="/?brief=catalogue#contact">Plan my catalogue <ArrowUpRight size={19}/></a>
+      <a className="demo-reading" href="/guides/whatsapp-product-catalogue/">What belongs in a dealer enquiry?</a>
     </div>
   </section>;
 }

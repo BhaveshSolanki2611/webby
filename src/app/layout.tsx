@@ -16,5 +16,5 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={themeColor:"#fbfbf9",width:"device-width",initialScale:1};
 export default function Layout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><body><Shell>{children}</Shell></body></html>;
+  return <html lang="en"><body><Shell buildYear={new Date().getUTCFullYear()}>{children}</Shell></body></html>;
 }

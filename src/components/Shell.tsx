@@ -8,7 +8,11 @@ import {Logo} from "./Mark";
 
 const Chat = dynamic(()=>import("./Guide"),{ssr:false});
 
-export default function Shell({children}:{children:React.ReactNode}) {
+export default function Shell({children,buildYear}:{children:React.ReactNode;buildYear:number}) {
+  // During the New Year crossover the reader may be a calendar year ahead of
+  // the exported HTML. Match the server on first paint, then use local time.
+  const [year,setYear]=useState(buildYear);
+  useEffect(()=>setYear(new Date().getFullYear()),[]);
   const path=usePathname();
   const [menu,setMenu]=useState(false);
   const [chat,setChat]=useState(false);
@@ -45,6 +49,12 @@ export default function Shell({children}:{children:React.ReactNode}) {
     return ()=>document.removeEventListener("keydown",escape);
   },[menu]);
   if(path?.startsWith("/admin")||path==="/reel"||path==="/reel/")return children;
+  const reading=path==="/guides"||path.startsWith("/guides/");
+  const help=(
+    <button className={reading?"reading-help":"chat-open"+(compact?" compact-guide":"")+(contactVisible?" at-form":"")} ref={openGuide} aria-label="Ask Webby" aria-haspopup="dialog" aria-expanded={chat} onClick={()=>{setMenu(false);setChat(true);}}>
+      <MessageCircle size={21}/><span>Ask Webby</span>
+    </button>
+  );
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <header className="mast" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setMenu(false);}}>
@@ -55,6 +65,7 @@ export default function Shell({children}:{children:React.ReactNode}) {
           <a href="/motion/" className="mob-only">Motion reel</a>
         </nav>
         <div className="top-cta">
+          {reading&&help}
           <a className="pill dark compact" href="/#contact" onClick={()=>setMenu(false)}>Let’s talk <ArrowUpRight size={18}/></a>
           <button ref={trigger} type="button" className="mob-only icon-button" aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu} aria-controls="topNav" onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button>
         </div>
@@ -65,6 +76,7 @@ export default function Shell({children}:{children:React.ReactNode}) {
       <div className="foot-main">
         <div><Logo/><p>Independent digital studio<br/>New Delhi, India</p></div>
         <div><strong>Studio</strong>{nav.map(([name,url])=><a key={url} href={url}>{name}</a>)}<a href="/motion/">Motion reel</a>
+          <a href="/guides/">Planning guides</a>
           <button type="button" className="foot-guide" id="foot-guide" aria-haspopup="dialog" onClick={()=>setChat(true)}>Ask the studio</button></div>
         <div><strong>Follow Webby</strong>
           <a href={social.Instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight/></a>
@@ -76,11 +88,9 @@ export default function Shell({children}:{children:React.ReactNode}) {
         <div className="foot-contact"><strong>Get in touch</strong><a href={"mailto:"+contact.emailOfficial}>{contact.emailOfficial}</a>
           <a href={contact.whatsapp}>WhatsApp {contact.phone} <ArrowUpRight/></a><a href={social.Instagram}>@webby_websites</a></div>
       </div>
-      <div className="legal"><small>© {new Date().getFullYear()} Webby</small><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#main">Back to top <ArrowUp/></a></div>
+      <div className="legal"><small>© {year} Webby</small><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#main">Back to top <ArrowUp/></a></div>
     </footer>
-    <button className={"chat-open"+(compact?" compact-guide":"")+(contactVisible?" at-form":"")} ref={openGuide} aria-label="Ask Webby" aria-haspopup="dialog" aria-expanded={chat} onClick={()=>{setMenu(false);setChat(true);}}>
-      <MessageCircle size={21}/><span>Ask Webby</span>
-    </button>
+    {!reading&&help}
     {chat&&<Chat close={()=>{setChat(false);if(contactVisible)(document.getElementById("ask-inline")||document.getElementById("foot-guide"))?.focus({preventScroll:true});else openGuide.current?.focus({preventScroll:true});}}/>}
   </>;
 }

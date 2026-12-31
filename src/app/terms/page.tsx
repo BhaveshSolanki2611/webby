@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
+import {pageMeta} from "@/lib/page-meta";
 import { siteConfig } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  alternates:{canonical:"/terms/"},
-  description: "The terms that govern your use of the Webby website and services.",
-};
+export const metadata=pageMeta("/terms/","Terms of service","Read the terms for using Webby’s site, requesting a preview and agreeing on project scope, payment, handover and ownership.");
 
 export default function TermsPage() {
   return (

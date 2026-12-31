@@ -3,6 +3,7 @@ import { useState,useRef,useEffect, type FormEvent } from "react";
 import {ArrowLeft,ArrowRight,ArrowUpRight,Check,CheckCircle2,Paperclip,X} from "lucide-react";
 import {services,channels,currencies,startingCurrency,emptyBrief,fileTypes,fileLimit,isLink,type Brief,type Service,type Upload} from "@/data/brief";
 import {projectStarter} from "@/lib/project-starter";
+import {readPlan} from "@/lib/guide-plans";
 import {contact} from "@/data/site";
 
 function serialise(file:File):Promise<Upload> {
@@ -30,6 +31,8 @@ export default function BriefForm(){
    if(mode==="visit")edit({source:"Front desk",services:["Store & bookings"]});
    if(mode==="catalogue")edit({source:"Seedhouse",services:["Website"]});
    if(mode==="test")edit({source:"Second Bell",services:["Web app"]});
+   const plan=readPlan(params);
+   if(plan)edit(plan);
    if(mode==="guide"){
      const key=params.get("service");
      const selection=key&&/^[0-7]$/.test(key)?services[Number(key)]:undefined;
@@ -111,7 +114,7 @@ export default function BriefForm(){
    <p>We’ll review the details and use your preferred contact method. No work or payment has been agreed.</p>
    <button type="button" className="inline-link" onClick={()=>{setRef("");changeStage(1);}}>Send a different enquiry <ArrowRight size={18}/></button>
  </div>;
- return <form className="brief-card" onSubmit={send} method="post" action="/api/contact" aria-label="Project enquiry">
+ return <form id="project-form" className="brief-card" onSubmit={send} method="post" action="/api/contact" aria-label="Project enquiry">
    <div className="form-head"><h3 tabIndex={-1} ref={title}>{stage===1?(brief.source==="Free demo"?"Your website demo":"Your project"):"Your details"}</h3><span>Step {stage} of 2</span></div>
    <div className="progress"><i style={{width:stage===1?"50%":"100%"}}/></div>
    <fieldset disabled={busy} className="brief-content">

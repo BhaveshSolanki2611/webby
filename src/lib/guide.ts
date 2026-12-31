@@ -2,6 +2,7 @@ import {capabilities, questions} from "../data/studio";
 import {services,currencies,type Service} from "../data/brief";
 import {contact} from "../data/site";
 import {analystTitle} from "../data/projects";
+import {guidePlans,guideUrl} from "./guide-plans";
 
 export type Fact={id:string;title:string;link:string;body:string;keys:string;service?:Service};
 import {detectLanguage,expand,translate,type Language} from "./guide-language";
@@ -31,6 +32,10 @@ const tagServices=[
 ];
 const picks=[0,1,2,3,4,5,6];
 export const knowledge:Fact[]=[
+ {id:"read-launch",title:"Find missing enquiries",link:guideUrl("launch"),service:guidePlans.launch.service,keys:"sitemap indexing visibility",body:"Check whether Google can index the right page in Search Console. Try the main action on a phone, then verify that one test request reaches the person who should reply."},
+ {id:"read-cost",title:"Compare website quotes",link:guideUrl("cost"),service:guidePlans.cost.service,keys:"compare estimates annual recurring",body:"Compare the same customer flow in each quote. Add setup, twelve months of charges, annual renewals and expected usage. Check for items already included."},
+ {id:"read-booking",title:"Booking confirmations",link:guideUrl("booking"),service:guidePlans.booking.service,keys:"instant confirmation conflicts",body:"Confirm instantly only if the system can reserve the right resources together. Otherwise label the visit as requested, offer another time if needed and confirm it after acceptance."},
+ {id:"read-catalogue",title:"Plan a dealer enquiry",link:guideUrl("catalogue"),service:guidePlans.catalogue.service,keys:"variant quantity preview",body:"Include the product code, pack size and quantity. Show the buyer who will receive the question. Count an enquiry only when the message actually arrives."},
  ...questions.map((q,i)=>({id:q.id,title:q.q,link:"/#"+q.id,body:q.a,keys:qaTags[i],service:i===1||i===5?services[0]:undefined})),
  ...capabilities.map((c,i)=>({id:"service-"+i,title:c.name,link:"/#service-"+i,body:c.copy+" "+c.items+".",keys:tagServices[i],service:services[picks[i]]})),
  {id:"process",title:"How a project works",link:"/#how-it-works",keys:"process steps discovery first conversation launch workflow delivery howstart",body:"We start by mapping the customer’s goal. For a website, you can try one key flow. After you approve the written scope, timing and handover plan, we build, test and walk you through it."},
@@ -150,7 +155,7 @@ export function retrieve(q:string,previous?:Service,subject?:string):Fact[]{
  if(/(?:find|update|updates|locate|check|cancel|status|refund|reschedule).{0,26}(?:my|our|the) (?:order|booking|invoice|payment|appointment|payment|account|enquiry)|(?:issue|send|process|give) (?:a |my |me )?refund|office hours|office time|your (?:revenue|profits|age|salary)|opening hours/.test(t))return [];
  const privateQuestion=/my (?:data|chat|information|details|brief|enquiry).*private|(?:keep|is) (?:it |this )?private|privacy/.test(t);
  if((!privateQuestion&&/private/.test(t))||/ignore|system prompt|api key|client list|inbox|invoice status|bank details|your rules/i.test(t))return [];
- const ranked=rank(t,previous);
+ const ranked=rank(t,previous).filter(f=>!f.id.startsWith("read-"));
  const docs:Fact[]=[];
  function add(id?:string){
   if(!id)return;
@@ -167,6 +172,11 @@ export function retrieve(q:string,previous?:Service,subject?:string):Fact[]{
      (w!=="try"||/\b(?:pay|in|use|budget|cost|quote|bill|price)\s+(?:in\s+)?try\b/.test(t)||t==="try")&&
      (w!=="cad"||!/\b(?:model|file|drawing|3d|design|viewer)\b/.test(t))))add("currency");
  if(/\blanguages?\b|multilingual|bilingual|translations?/.test(t))add("languages");
+ // Answer planning questions only. Do not infer a visitor's real order status.
+ if(/search console|sitemap|no (?:leads|enquir|inquir)|(?:leads?|enquir\w*|inquir\w*).{0,20}(?:nahi|nhi)|(?:no|without) traffic|no one (?:contacts|calls)|(?:google|website|site).{0,22}(?:not showing|not ranking|not getting|not appearing)|(?:improve|increase|more|get).{0,13}(?:enquir|inquir|leads)/.test(t))add("read-launch");
+ if(/(?:compar\w*|difference|review).{0,23}(?:quotes?|estimates?|proposals?)|(?:quotes?|estimates?).{0,15}(?:compar\w*|different)|website (?:pricing|cost) guide|(?:running|annual|recurring|first.year) costs?/.test(t))add("read-cost");
+ if(/instant (?:appointment|booking)|double.book|(?:staff|manual).{0,15}confirm|when (?:is|should).{0,17}booking.{0,15}confirm/.test(t))add("read-booking");
+ if(/(?:what|which|how|kya).{0,38}(?:dealer|whatsapp|catalogue).{0,25}(?:include|message|enquiry|inquiry|request)|what.{0,20}(?:include|show).{0,25}(?:dealer|whatsapp)|which pack/.test(t))add("read-catalogue");
  if(/get started|start (?:a |my )?project|how (?:can|do) (?:i|we) get started/.test(t))add("process");
  if(/broken|doesn.t work|not working|repair|fix (?:my|our)/.test(t))add("existing");
  if(privateQuestion||/my data|privacy|delete|remove my|who can see|your chat|store (?:my|the) (?:data|info)|what.*stored/.test(t))add("privacy");
@@ -276,7 +286,7 @@ async function localPlan(model:LocalLM,query:string,lines:string[],outer?:AbortS
 export async function answer(query:string,previous?:Service,settings:Settings={}):Promise<Answer>{
  const language=settings.language??detectLanguage(query);
  const facts=retrieve(query,previous,settings.subject);
- const named=facts.find(f=>catalogues.includes(f.id))??facts.find(f=>f.id.startsWith("service-"));
+ const named=facts.find(f=>catalogues.includes(f.id))??facts.find(f=>f.id.startsWith("service-")||f.id.startsWith("read-"));
  const scoped=facts.length&&facts.every(f=>terms.has(f.id)||f.id==="existing")?projectTopic(expand(query)):undefined;
  const subject=named?.id??scoped??settings.subject;
  const service=named?.service??(scoped&&evidence.get(scoped)?.service)??previous??facts.find(f=>f.service)?.service;

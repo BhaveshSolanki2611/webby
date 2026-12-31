@@ -1,9 +1,11 @@
-import type {Metadata} from "next";
+import {pageMeta} from "@/lib/page-meta";
 import Case from "@/components/Case";
 import {films} from "@/data/films";
 import Job from "./Job";
 
-export const metadata:Metadata={title:"Pineform Works · Work order demo",description:"Release a work order as Accounts and a workshop manager. Try a sample approval workflow from Webby.",alternates:{canonical:"/workshop/"}};
+export const metadata=pageMeta("/workshop/",
+  "Work order approval software demo",
+  "See how a workshop tracks a deposit before releasing an order. Try the accounts and workshop roles in a sample production workflow.");
 export default function Workshop(){
   return <Case film={films[1]} title={<>Pineform <em>Works.</em></>}
     intro="The order is signed, but the shop floor is waiting. Who can give the crew the go-ahead?"

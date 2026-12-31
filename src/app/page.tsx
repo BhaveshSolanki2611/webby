@@ -4,9 +4,14 @@ import {capabilities,questions,people} from "@/data/studio";
 import {films} from "@/data/films";
 import {projects,analystTitle} from "@/data/projects";
 import BriefForm from "@/components/BriefForm";
-import type { Metadata } from "next";
+import {guideKeys,guidePlans,guideUrl} from "@/lib/guide-plans";
+import {pageMeta} from "@/lib/page-meta";
 
-export const metadata: Metadata={alternates:{canonical:"/"}};
+export const metadata={
+  ...pageMeta("/",site.title,site.description),
+  // The public tag is scoped to this hostname. Do not claim other installations.
+  ...(site.url==="https://webby-websites.netlify.app"?{verification:{google:"EpziylTMBZDNI_u_Op3uxcxyjU-aERuw3JWiiM2YeBA"}}:{})
+};
 
 const showcases=[
   {id:"ember",name:"Ember Coffee",type:"Ordering experience · Motion",note:"Studio concept",url:"/ember/",image:"ember",alt:"Two Ember cups in afternoon sunlight"},
@@ -45,7 +50,7 @@ function Work(){
       const external=href.startsWith("https:");
       return <article key={id}><a className="case-link" href={href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined}>
         <div className="case-art">
-          {image?<img width="1400" height="933" loading="lazy" src={"/"+image+".webp"} srcSet={"/"+image+"-s.webp 640w, /"+image+".webp 1400w"} sizes="(max-width: 740px) 92vw, 44vw" alt={alt}/>:<ProjectArt id={id}/>}
+          {image?<img width="1400" height="933" loading="lazy" src={"/"+image+".webp"} srcSet={"/"+image+"-s.webp 640w, /"+image+".webp 1400w"} sizes="auto, (max-width: 740px) 88.8vw, (min-width: 1640px) 710px, 44vw" alt={alt}/>:<ProjectArt id={id}/>}
           <span className="work-button">{external?<ArrowUpRight/>:<ArrowRight/>}</span>
         </div>
         <div className="case-description"><div><h3>{name}</h3><p>{type}</p></div><small>{note}</small>{external&&<span className="sr-only">Opens in a new tab</span>}</div>
@@ -92,7 +97,7 @@ export default function Home(){
       <a className="inline-link" href="#work">Explore work <ArrowDown size={18}/></a>
     </div>
    </div>
-   <div className="fold" aria-hidden="true"><img width="1400" height="933" fetchPriority="high" src="/fold.webp" srcSet="/fold-s.webp 640w, /fold.webp 1400w" sizes="(max-width:740px) 90vw, 46vw" alt=""/></div>
+   <div className="fold" aria-hidden="true"><img width="1400" height="933" fetchPriority="high" src="/fold.webp" srcSet="/fold-s.webp 640w, /fold.webp 1400w" sizes="(max-width:740px) min(83.5vw, 465px), (min-width:1640px) 750px, 46vw" alt=""/></div>
   </section>
   <Work/>
   <section id="demos" className="wrap demo-band">
@@ -115,7 +120,7 @@ export default function Home(){
       </a>
     </div>
     <a href="/appointment/" className="visit-link">
-      <div className="visit-mini" aria-hidden="true"/>
+      <div className="visit-mini" aria-hidden="true"><img src="/media/appointment-mini.webp" alt="" loading="lazy" decoding="async"/></div>
       <div><p>Salons · Dental clinics · Cafés · Gyms</p><h3>From request to confirmed visit</h3></div>
       <span className="inline-link">Try the front desk <ArrowRight size={17}/></span>
     </a>
@@ -149,6 +154,15 @@ export default function Home(){
   <section className="wrap band two-col faq" id="faq">
     <div><p className="kicker"><span className="live-dot"/>FAQ</p><h2>Good to <br/><em>know.</em></h2></div>
     <div className="accordion">{questions.map(({id,q,a})=><details key={id} id={id} name="questions"><summary>{q}<Plus/></summary><p>{a}</p></details>)}</div>
+  </section>
+  <section id="guides" className="wrap guide-rows" aria-labelledby="guides-heading">
+    <div className="work-line"><h2 id="guides-heading">Before you <em>build.</em></h2>
+      <a className="inline-link" href="/guides/">Studio guides <ArrowRight size={18}/></a></div>
+    {guideKeys.map((key,i)=><a href={guideUrl(key)} key={key}>
+      <span>0{i+1} &nbsp; / &nbsp; {guidePlans[key].label}</span>
+      <h3>{guidePlans[key].question}</h3>
+      <ArrowUpRight size={23}/>
+    </a>)}
   </section>
   <Contact/>
  </>;

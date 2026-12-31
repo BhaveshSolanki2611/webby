@@ -1,6 +1,6 @@
-import type {Metadata} from "next";
+import {pageMeta} from "@/lib/page-meta";
 import {contact} from "@/data/site";
-export const metadata:Metadata={title:"Privacy",description:"How Webby handles project enquiries, uploaded material and website questions.",alternates:{canonical:"/privacy/"}};
+export const metadata=pageMeta("/privacy/","Privacy and project enquiries","See how Webby handles enquiry details, uploaded files and questions asked in the studio guide, and how to get in touch about your information.");
 export default function Privacy(){
  return <article className="article">
   <h1>Privacy</h1><p>Updated 29 December 2026</p>
